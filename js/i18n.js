@@ -43,8 +43,8 @@ window.I18N = {
     /* Hero */
     hero_eyebrow: "SUPERVET PLUS",
     hero_title: '<span style="display:block; white-space:nowrap">Sve za srećan</span><span style="display:block; white-space:nowrap">i zdrav život</span><span style="display:block; white-space:nowrap">Vašeg ljubimca.</span>',
-    hero_lead: "Veterinar, pet shop i salon za šišanje u Šapcu. Tu su i naši prirodni proizvodi za pse i mačke.",
-    hero_lead_short: "Veterinar, pet shop i salon za šišanje u Šapcu.",
+    hero_lead: "Naši prirodni proizvodi, stručni veterinar i grooming na jednom mestu, u Šapcu.",
+    hero_lead_short: "Naši prirodni proizvodi, stručni veterinar i grooming na jednom mestu, u Šapcu.",
     hero_cta: "Pogledajte proizvode",
     hero_addr: "Oslobođenja 10, Šabac",
     hero_img_alt: "Supervet Plus proizvodi za pse i mačke, u pozadini pas i mačka",
@@ -224,8 +224,8 @@ window.I18N = {
 
     hero_eyebrow: "SUPERVET PLUS",
     hero_title: '<span style="display:block; white-space:nowrap">Everything for a</span><span style="display:block; white-space:nowrap">happy, healthy life</span><span style="display:block; white-space:nowrap">for your pet.</span>',
-    hero_lead: "A vet clinic, pet shop and grooming salon in Šabac. Our own natural products for dogs and cats are here too.",
-    hero_lead_short: "A vet clinic, pet shop and grooming salon in Šabac.",
+    hero_lead: "Our natural products, an expert vet and grooming all in one place, in Šabac.",
+    hero_lead_short: "Our natural products, an expert vet and grooming all in one place, in Šabac.",
     hero_cta: "See our products",
     hero_addr: "Oslobođenja 10, Šabac",
     hero_img_alt: "Supervet Plus products for dogs and cats, with a dog and cat behind them",
