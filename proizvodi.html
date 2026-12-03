@@ -68,11 +68,24 @@
               <p>Zahvaljujući iskustvu i zalaganju našeg stručnog tima, nudimo efikasne i ekološke proizvode.</p>
             </div>
           </div>
+          <div class="pp__media">
+            <img src="assets/images/proizvodi-kolekcija.webp" alt="Kolekcija Supervet Plus proizvoda za pse i mačke" data-i18n-alt="pp_img_collage_alt" width="1680" height="1040" decoding="async" />
+          </div>
         </div>
 
-        <div class="filters" id="allFilters" role="group" aria-label="Filter po kategoriji" data-i18n-aria="pp_filter_label"></div>
+        <div class="pp-toolbar">
+          <div class="pp-dd" id="allFilters">
+            <button class="pp-dd__btn" id="ppCatBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="ppCatList">
+              <span class="pp-dd__prefix" data-i18n="pp_cat_label">Kategorija:</span>
+              <span class="pp-dd__value" id="ppCatValue">Sve proizvode</span>
+              <svg class="pp-dd__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="pp-dd__list" id="ppCatList" role="listbox" tabindex="-1" hidden></ul>
+          </div>
+          <p class="pp-count" id="ppCount"></p>
+        </div>
 
-        <div class="pcard-grid" id="allGrid"></div>
+        <div id="allGrid"></div>
       </div>
     </section>
 

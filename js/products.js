@@ -13,24 +13,49 @@ var IMG = "assets/images/proizvodi/";
 
 /* Kategorije (interni ključ = SR naziv) i njihov i18n ključ */
 var CATS = [
-  { key: "Sve",                    i18n: "cat_sve" },
-  { key: "Nega i lepota",          i18n: "cat_nega" },
-  { key: "Edukacija i trening",    i18n: "cat_edukacija" },
-  { key: "Balans i zaštita",       i18n: "cat_balans" },
-  { key: "Aroma i svežina",        i18n: "cat_aroma" },
-  { key: "Prirodna zaštita",       i18n: "cat_zastita" },
-  { key: "Higijena i čišćenje",    i18n: "cat_higijena" },
-  { key: "Poslastice",             i18n: "cat_poslastice" },
-  { key: "Grooming za salone",     i18n: "cat_grooming5" }
+  { key: "Sve",                    slug: "sve",                  i18n: "cat_sve" },
+  { key: "Nega i lepota",          slug: "nega-i-lepota",        i18n: "cat_nega" },
+  { key: "Edukacija i trening",    slug: "edukacija-i-trening",  i18n: "cat_edukacija" },
+  { key: "Balans i zaštita",       slug: "balans-i-zastita",     i18n: "cat_balans" },
+  { key: "Aroma i svežina",        slug: "aroma-i-svezina",      i18n: "cat_aroma" },
+  { key: "Prirodna zaštita",       slug: "prirodna-zastita",     i18n: "cat_zastita" },
+  { key: "Higijena i čišćenje",    slug: "higijena-i-ciscenje",  i18n: "cat_higijena" },
+  { key: "Poslastice",             slug: "poslastice",           i18n: "cat_poslastice" },
+  { key: "Grooming za salone",     slug: "grooming-za-salone",   i18n: "cat_grooming5" }
 ];
 
 function catLabel(key) {
+  if (key === "Sve" && typeof window.t === "function" && window.t("pp_cat_all") !== "pp_cat_all") {
+    return window.t("pp_cat_all");
+  }
   for (var i = 0; i < CATS.length; i++) {
     if (CATS[i].key === key) {
       return (typeof window.t === "function") ? window.t(CATS[i].i18n) : key;
     }
   }
   return key;
+}
+function catSlug(key) {
+  for (var i = 0; i < CATS.length; i++) {
+    if (CATS[i].key === key) return CATS[i].slug;
+  }
+  return "";
+}
+function catFromSlug(slug) {
+  if (!slug) return null;
+  slug = String(slug).toLowerCase();
+  for (var i = 0; i < CATS.length; i++) {
+    if (CATS[i].slug === slug) return CATS[i].key;
+  }
+  return null;
+}
+function productCountLabel(n) {
+  var lang = window.__lang || "sr";
+  var key = (lang === "en")
+    ? (n === 1 ? "pp_count_one" : "pp_count_many")
+    : ((n % 10 === 1 && n % 100 !== 11) ? "pp_count_one" : "pp_count_many");
+  var tmpl = (typeof window.t === "function") ? window.t(key) : (n + " proizvoda");
+  return String(tmpl).replace("%s", String(n));
 }
 
 /* Bedževi (oznake) */
@@ -241,6 +266,13 @@ function renderTop5() {
    SVI PROIZVODI — grid + filteri + bedževi + „Pitajte za proizvod”
    ========================================================= */
 var currentFilter = "Sve";
+(function readCatFromUrl() {
+  try {
+    var q = new URLSearchParams(location.search).get("kategorija");
+    var from = catFromSlug(q);
+    if (from) currentFilter = from;
+  } catch (e) {}
+})();
 
 function productCardFull(p) {
   var ask = (typeof window.t === "function") ? window.t("product_ask_btn") : "Pitajte za proizvod";
@@ -272,34 +304,164 @@ function productCardFull(p) {
     "</article>";
 }
 
+function productsInCat(filter) {
+  return (filter === "Sve") ? PRODUCTS : PRODUCTS.filter(function (p) { return p.cat === filter; });
+}
+
 function renderAll(filter) {
   var grid = document.getElementById("allGrid");
   if (!grid) return;
   filter = filter || currentFilter;
-  var list = (filter === "Sve") ? PRODUCTS : PRODUCTS.filter(function (p) { return p.cat === filter; });
-  grid.innerHTML = list.map(productCardFull).join("");
+  var html = "";
+  if (filter === "Sve") {
+    CATS.forEach(function (c) {
+      if (c.key === "Sve") return;
+      var list = productsInCat(c.key);
+      if (!list.length) return;
+      html += '<section class="pp-cat" id="cat-' + c.slug + '">' +
+        '<h2 class="pp-cat__title">' + catLabel(c.key) + "</h2>" +
+        '<div class="pcard-grid">' + list.map(productCardFull).join("") + "</div>" +
+      "</section>";
+    });
+  } else {
+    var list = productsInCat(filter);
+    html += '<section class="pp-cat">' +
+      '<h2 class="pp-cat__title">' + catLabel(filter) + "</h2>" +
+      '<div class="pcard-grid">' + list.map(productCardFull).join("") + "</div>" +
+    "</section>";
+  }
+  grid.innerHTML = html;
+  updateToolbar(filter);
   if (typeof window.observeReveals === "function") window.observeReveals();
 }
 
-function renderFilters() {
-  var wrap = document.getElementById("allFilters");
-  if (!wrap) return;
-  wrap.innerHTML = CATS.map(function (c) {
-    var on = c.key === currentFilter;
-    var wide = c.key === "Grooming za salone" ? " chip--wide" : "";
-    return '<button class="chip' + (on ? " is-active" : "") + wide + '" type="button" data-filter="' +
-      c.key + '" aria-pressed="' + on + '">' + catLabel(c.key) + "</button>";
-  }).join("");
+function optionLabel(key) {
+  return catLabel(key);
 }
 
-function setFilter(key) {
-  currentFilter = key;
-  document.querySelectorAll("#allFilters .chip").forEach(function (chip) {
-    var on = chip.getAttribute("data-filter") === key;
-    chip.classList.toggle("is-active", on);
-    chip.setAttribute("aria-pressed", on);
+function renderFilters() {
+  var list = document.getElementById("ppCatList");
+  if (!list) return;
+  list.innerHTML = CATS.map(function (c) {
+    var on = c.key === currentFilter;
+    return '<li class="pp-dd__option' + (on ? " is-active" : "") + '" role="option" tabindex="-1" data-filter="' +
+      c.key + '" aria-selected="' + on + '">' + optionLabel(c.key) + "</li>";
+  }).join("");
+  updateToolbar(currentFilter);
+}
+
+function updateToolbar(key) {
+  key = key || currentFilter;
+  var value = document.getElementById("ppCatValue");
+  if (value) value.textContent = optionLabel(key);
+  var countEl = document.getElementById("ppCount");
+  if (countEl) countEl.textContent = productCountLabel(productsInCat(key).length);
+  document.querySelectorAll("#ppCatList [data-filter]").forEach(function (opt) {
+    var on = opt.getAttribute("data-filter") === key;
+    opt.classList.toggle("is-active", on);
+    opt.setAttribute("aria-selected", on);
   });
+  var btn = document.getElementById("ppCatBtn");
+  if (btn) {
+    var label = ((typeof window.t === "function") ? window.t("pp_cat_label") : "Kategorija:") + " " + optionLabel(key);
+    btn.setAttribute("aria-label", label);
+  }
+}
+
+function syncCatUrl(key) {
+  if (!window.history || !history.replaceState) return;
+  try {
+    var url = new URL(location.href);
+    if (!key || key === "Sve") url.searchParams.delete("kategorija");
+    else url.searchParams.set("kategorija", catSlug(key));
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+  } catch (e) {}
+}
+
+function setFilter(key, opts) {
+  if (!key) return;
+  currentFilter = key;
+  renderFilters();
   renderAll(key);
+  if (!opts || opts.updateUrl !== false) syncCatUrl(key);
+  closeCatDropdown();
+}
+
+function closeCatDropdown() {
+  var btn = document.getElementById("ppCatBtn");
+  var list = document.getElementById("ppCatList");
+  if (!btn || !list) return;
+  list.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.getElementById("allFilters") && document.getElementById("allFilters").classList.remove("is-open");
+}
+
+function openCatDropdown() {
+  var btn = document.getElementById("ppCatBtn");
+  var list = document.getElementById("ppCatList");
+  if (!btn || !list) return;
+  list.hidden = false;
+  btn.setAttribute("aria-expanded", "true");
+  document.getElementById("allFilters").classList.add("is-open");
+  var active = list.querySelector(".is-active") || list.querySelector("[role=option]");
+  if (active) active.focus();
+}
+
+function bindCatDropdown() {
+  var root = document.getElementById("allFilters");
+  var btn = document.getElementById("ppCatBtn");
+  var list = document.getElementById("ppCatList");
+  if (!root || !btn || !list || root.getAttribute("data-bound")) return;
+  root.setAttribute("data-bound", "1");
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (btn.getAttribute("aria-expanded") === "true") closeCatDropdown();
+    else openCatDropdown();
+  });
+  list.addEventListener("click", function (e) {
+    var opt = e.target.closest("[data-filter]");
+    if (opt) setFilter(opt.getAttribute("data-filter"));
+  });
+  document.addEventListener("click", function (e) {
+    if (!root.contains(e.target)) closeCatDropdown();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (list.hidden && e.key === "ArrowDown" && document.activeElement === btn) {
+      e.preventDefault();
+      openCatDropdown();
+      return;
+    }
+    if (list.hidden) {
+      if (e.key === "Escape") closeCatDropdown();
+      return;
+    }
+    var opts = [].slice.call(list.querySelectorAll("[role=option]"));
+    var i = opts.indexOf(document.activeElement);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeCatDropdown();
+      btn.focus();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      (opts[Math.min(opts.length - 1, i + 1)] || opts[0]).focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      (opts[Math.max(0, i - 1)] || opts[0]).focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      if (opts[0]) opts[0].focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      if (opts[opts.length - 1]) opts[opts.length - 1].focus();
+    } else if (e.key === "Enter" || e.key === " ") {
+      if (i >= 0) {
+        e.preventDefault();
+        setFilter(opts[i].getAttribute("data-filter"));
+        btn.focus();
+      }
+    }
+  });
 }
 
 
@@ -419,16 +581,9 @@ window.renderProductsForLang = function () {
 document.addEventListener("DOMContentLoaded", function () {
   renderTop5();
   renderFilters();
-  renderAll("Sve");
+  renderAll(currentFilter);
+  bindCatDropdown();
   ensureProductModal();
-
-  var filters = document.getElementById("allFilters");
-  if (filters) {
-    filters.addEventListener("click", function (e) {
-      var chip = e.target.closest(".chip");
-      if (chip) setFilter(chip.getAttribute("data-filter"));
-    });
-  }
 
   document.addEventListener("click", function (e) {
     var open = e.target.closest(".js-open-product");
