@@ -173,6 +173,7 @@ function renderTop5() {
         '</div>' +
       '</article>';
   }).join("");
+  if (typeof window.observeReveals === "function") window.observeReveals();
 }
 
 /* =========================================================
@@ -210,6 +211,7 @@ function renderAll(filter) {
   filter = filter || currentFilter;
   var list = (filter === "Sve") ? PRODUCTS : PRODUCTS.filter(function (p) { return p.cat === filter; });
   grid.innerHTML = list.map(productCardFull).join("");
+  if (typeof window.observeReveals === "function") window.observeReveals();
 }
 
 function renderFilters() {

@@ -16,6 +16,7 @@ window.I18N = {
     nav_grooming: "Grooming",
     nav_services: "Usluge",
     nav_contact: "Kontakt",
+    nav_dist: "Distribucija",
     call_btn: "Pozovite",
     call_aria: "Pozovite",
 
@@ -101,7 +102,7 @@ window.I18N = {
     groom_tick_1: "Higijensko šišanje pasa i mačaka",
     groom_tick_2: "Kupanje, furminacija i trimovanje",
     groom_tick_3: "Četkanje i nega dlake i kože",
-    groom_cta: "Zakažite šišanje",
+    groom_cta: "Zakažite termin",
 
     /* Veterinar — prednosti */
     perk1_title: "Prvi pregled je besplatan",
@@ -141,11 +142,25 @@ window.I18N = {
     f_success: "Hvala, javljamo Vam se uskoro.",
     err_name: "Unesite Vaše ime.",
     err_phone: "Unesite broj telefona.",
-    contact_h: "Pozovite ili svratite",
+    contact_h: "Posetite nas ili pozovite",
     contact_hours_label: "Radno vreme",
 
-    /* Slogan iznad footera */
-    brand_slogan: "Priroda zna kako da otera nepoželjne životinje, a da ih ne ubije.",
+
+    /* Sekcija Distribucija / Robna marka (početna) */
+    dsec_eyebrow: "SARADNJA",
+    dsec_title: "Za pet shopove, ambulante i salone",
+    dsec_lead: "Naše proizvode možete imati u svojoj ponudi, ili ih možemo napraviti pod Vašim imenom.",
+    dsec_dist_t: "Distribucija",
+    dsec_dist_d: "Radimo sa pet shopovima, veterinarskim ambulantama, salonima i apotekama koje žele proverene proizvode za negu i zaštitu ljubimaca.",
+    dsec_dist_1: "Proizvodi za negu, higijenu i prirodnu zaštitu",
+    dsec_dist_2: "Profesionalna pakovanja od 5L za grooming salone",
+    dsec_dist_3: "Dogovor o uslovima ako prvi put uvodite našu liniju",
+    dsec_brand_t: "Robna marka",
+    dsec_brand_d: "Možemo da napravimo proizvode pod Vašim imenom, po meri Vašeg brenda.",
+    dsec_brand_1: "Proveren kvalitet i bezbednost proizvoda",
+    dsec_brand_2: "Formule i dizajn pakovanja prilagođeni Vama",
+    dsec_brand_3: "Pratimo Vas od ideje do gotovog proizvoda",
+    dsec_more: "Saznajte više o distribuciji i robnoj marki",
 
     /* Footer */
     footer_about: "Veterinarska ambulanta, pet shop i salon za šišanje u Šapcu. Tu su i naši prirodni proizvodi za pse i mačke.",
@@ -154,7 +169,8 @@ window.I18N = {
     footer_contact_h: "Kontakt",
     footer_allproducts: "Svi proizvodi",
     footer_addr: "Oslobođenja 10, 15000 Šabac",
-    footer_hours: "Pon–Pet 9–19h, Sub 9–15h, nedeljom ne radimo",
+    hours_weekdays: "Ponedeljak - Petak: 9-19h",
+    hours_saturday: "Subota: 9-15h",
     footer_rights: "Sva prava zadržana.",
     map_title: "Otvori u Google mapama",
 
@@ -175,6 +191,7 @@ window.I18N = {
     nav_grooming: "Grooming",
     nav_services: "Services",
     nav_contact: "Contact",
+    nav_dist: "Distribution",
     call_btn: "Call us",
     call_aria: "Call us",
 
@@ -251,7 +268,7 @@ window.I18N = {
     groom_tick_1: "Hygienic trimming for dogs and cats",
     groom_tick_2: "Bathing, de-shedding and trimming",
     groom_tick_3: "Brushing and coat care",
-    groom_cta: "Book grooming",
+    groom_cta: "Book an appointment",
 
     perk1_title: "First check-up is free",
     perk1_text: "We don't charge for a first check-up for new pets.",
@@ -288,10 +305,25 @@ window.I18N = {
     f_success: "Thanks, we'll be in touch soon.",
     err_name: "Please enter your name.",
     err_phone: "Please enter a phone number.",
-    contact_h: "Call us or drop by",
+    contact_h: "Visit us or call",
     contact_hours_label: "Opening hours",
 
-    brand_slogan: "Nature knows how to drive unwanted animals away without killing them.",
+
+    /* Distribution / private label section (home) */
+    dsec_eyebrow: "PARTNERSHIP",
+    dsec_title: "For pet shops, clinics and salons",
+    dsec_lead: "You can carry our products in your shop, or we can make them under your own name.",
+    dsec_dist_t: "Distribution",
+    dsec_dist_d: "We work with pet shops, vet clinics, salons and pharmacies that want proven products for pet care and protection.",
+    dsec_dist_1: "Care, hygiene and natural protection products",
+    dsec_dist_2: "Professional 5L packs for grooming salons",
+    dsec_dist_3: "We can talk through the terms if you are adding our line for the first time",
+    dsec_brand_t: "Private label",
+    dsec_brand_d: "We can make products under your name, tailored to your brand.",
+    dsec_brand_1: "Proven quality and product safety",
+    dsec_brand_2: "Formulas and packaging design adapted to you",
+    dsec_brand_3: "We stay with you from the idea to the finished product",
+    dsec_more: "Read more about distribution and private label",
 
     footer_about: "A vet clinic, pet shop and grooming salon in Šabac. Our own natural products for dogs and cats are here too.",
     footer_products_h: "Products",
@@ -299,7 +331,8 @@ window.I18N = {
     footer_contact_h: "Contact",
     footer_allproducts: "All products",
     footer_addr: "Oslobođenja 10, 15000 Šabac",
-    footer_hours: "Mon–Fri 9am–7pm, Sat 9am–3pm, closed Sundays",
+    hours_weekdays: "Monday - Friday: 9am-7pm",
+    hours_saturday: "Saturday: 9am-3pm",
     footer_rights: "All rights reserved.",
     map_title: "Open in Google Maps",
 

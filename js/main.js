@@ -37,7 +37,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
   /* ----- Aktivan link u navigaciji na skrol ----- */
-  var sections = ["proizvodi", "veterinar", "grooming", "kontakt"]
+  var sections = ["proizvodi", "veterinar", "grooming", "distribucija", "kontakt"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
@@ -67,7 +67,7 @@
   }
 
   /* ----- Status: Otvoreno / Zatvoreno (vreme u Beogradu) -----
-     Radno vreme: Pon–Pet 9–19h, Sub 9–15h, nedeljom zatvoreno. */
+     Radno vreme: Ponedeljak - Petak: 9-19h, Subota: 9-15h. */
   window.renderStatus = function () {
     var nodes = document.querySelectorAll(".status");
     if (!nodes.length) return;
@@ -191,7 +191,7 @@
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   }
   function observeReveals() {
-    var items = document.querySelectorAll(".reveal:not(.is-visible)");
+    var items = document.querySelectorAll(".reveal:not(.is-visible), .reveal-pop:not(.is-visible)");
     if (!revealObserver) { items.forEach(function (i) { i.classList.add("is-visible"); }); return; }
     var vh = window.innerHeight || 800;
     items.forEach(function (i) {
@@ -200,9 +200,21 @@
       else revealObserver.observe(i);
     });
   }
-  document.querySelectorAll(".section, .hero-card, .stat, .trust__item")
-    .forEach(function (el) { el.classList.add("reveal"); });
+  function tagReveals() {
+    document.querySelectorAll(".section, .hero-card, .stat, .trust__item, .pcard, .svc-card, .dsec__card, .perk, .b2b__card")
+      .forEach(function (el) { el.classList.add("reveal"); });
+    document.querySelectorAll(".trust__icon, .hero-card__icon, .perk__ic, .svc__ic, .dsec__card .ticks")
+      .forEach(function (el) { el.classList.add("reveal-pop"); });
+  }
+  tagReveals();
   observeReveals();
+  window.observeReveals = function () { tagReveals(); observeReveals(); };
+
+  var heroCopy = document.querySelector(".hero__copy");
+  if (heroCopy) {
+    if (prefersReduced) heroCopy.classList.add("hero-in");
+    else requestAnimationFrame(function () { heroCopy.classList.add("hero-in"); });
+  }
 
   /* ----- Godina u footeru ----- */
   var year = document.getElementById("year");
