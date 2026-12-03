@@ -731,23 +731,6 @@ body.menu-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.75rem;
-}
-.pp__media {
-  width: 100%;
-  height: clamp(240px, 32vw, 400px);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  background: var(--background-2);
-}
-.pp__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 68%;
-  display: block;
 }
 .pp__text {
   width: 100%;
@@ -766,10 +749,6 @@ body.menu-open { overflow: hidden; }
 }
 .pp__intro p { margin: 0 0 .85rem; }
 .pp__intro p:last-child { margin-bottom: 0; }
-@media (max-width: 760px) {
-  .pp__hero { gap: 1.25rem; }
-  .pp__media { height: clamp(200px, 52vw, 280px); }
-}
 .allproducts .filters { margin: 1.15rem auto 1.5rem; }
 .pcard-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
 .pcard-grid .pcard { flex: 0 1 calc((100% - 60px) / 4); max-width: calc((100% - 60px) / 4); }
@@ -811,7 +790,7 @@ body.menu-open { overflow: hidden; }
 .contact__line { display: flex; align-items: center; gap: 10px; color: var(--muted-foreground); margin-top: .9rem; }
 .contact__line svg { color: var(--primary); flex: none; }
 .contact__line:hover { color: var(--foreground); }
-.contact__hours { display: flex; gap: 10px; margin-top: .9rem; }
+.contact__hours { display: flex; gap: 10px; margin-top: 0; }
 .contact__hours > svg { color: var(--primary); flex: none; margin-top: 2px; }
 .contact__hours-body { display: flex; flex-direction: column; gap: 2px; }
 .contact__hours-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--foreground); }
@@ -1168,7 +1147,7 @@ body.menu-open { overflow: hidden; }
 }
 .contact__card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   gap: 0;
   background: var(--card);
   border: 1px solid var(--border);
@@ -1189,10 +1168,19 @@ body.menu-open { overflow: hidden; }
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 1rem 1.2rem;
+  margin: 0;
+  padding: 1rem 1.15rem;
   min-width: 0;
+  align-self: stretch;
   background: var(--secondary);
-  border-left: 1px solid var(--border);
+  border: none;
+  border-radius: 0 24px 24px 0;
+}
+.contact__hours .contact__ic {
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  color: var(--primary-dark);
 }
 .contact__hours-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .contact__hours-line {
@@ -1269,7 +1257,11 @@ a.contact__item:hover .contact__val { color: var(--primary-dark); }
 @media (max-width: 760px) {
   .contact__layout { grid-template-columns: 1fr; }
   .contact__card { grid-template-columns: 1fr; }
-  .contact__hours { border-left: none; border-top: 1px solid var(--border); }
+  .contact__hours {
+    border: none;
+    border-radius: 0 0 24px 24px;
+    margin: 0;
+  }
   .contact__map, .contact__map iframe { min-height: 220px; }
 }
 
@@ -1504,6 +1496,11 @@ a.contact__item:hover .contact__val { color: var(--primary-dark); }
   #robna-marka .dsec__media { aspect-ratio: 2000 / 643; }
   .dsec__cta { margin-top: 1.15rem; padding-top: 0; }
 }
+
+#robna-marka.section { padding-block: clamp(1.6rem, 3.5vw, 2.8rem); }
+#robna-marka .dsec__copy { margin-top: .75rem; }
+#robna-marka .dsec__ticks { margin: 0.7rem 0 0; }
+#robna-marka .dsec__cta { padding-top: 1rem; }
 
 /* Modal detalja proizvoda */
 body.modal-open { overflow: hidden; }

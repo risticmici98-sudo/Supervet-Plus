@@ -39,14 +39,7 @@
           items: ["Lečenje akutnih i hroničnih bolesti", "Injekcije i terapija", "Previjanje rana", "Kućne posete na teritoriji Šapca"] },
         en: { name: "Treatment and house calls", short: "We treat pets at the clinic, and we also come to your address in Šabac.",
           intro: "When your pet can't come in, the vet comes to you.",
-          items: ["Treatment of acute and chronic illness", "Injections and therapy", "Wound dressing", "House calls in the Šabac area"] } },
-      { id: "ostalo", icon: "home", img: "usluga-ostalo.webp",
-        sr: { name: "Ostale usluge", short: "Saveti za vlasnike, Supervet Plus proizvodi i poslastice.",
-          intro: "Kod nas možete kupiti i naše prirodne proizvode za negu i zaštitu, kao i dimljene poslastice.",
-          items: ["Saveti za vlasnike", "Prirodni Supervet Plus proizvodi za negu i zaštitu", "Dimljene poslastice"] },
-        en: { name: "Other services", short: "Advice for owners, Supervet Plus products and treats.",
-          intro: "You can also buy our natural care and protection products here, as well as smoked treats.",
-          items: ["Advice for owners", "Natural Supervet Plus care and protection products", "Smoked treats"] } }
+          items: ["Treatment of acute and chronic illness", "Injections and therapy", "Wound dressing", "House calls in the Šabac area"] } }
     ],
     grooming: [
       { id: "sisanje", icon: "scissors", img: "groom-sisanje.webp",
