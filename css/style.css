@@ -860,6 +860,86 @@ body.menu-open { overflow: hidden; }
 .perk__text { font-size: .9rem; color: var(--muted-foreground); line-height: 1.5; }
 .perk__badge { position: absolute; top: 12px; right: 12px; background: var(--primary); color: #fff; font-size: .66rem; font-weight: 700; letter-spacing: .02em; padding: 3px 9px; border-radius: 999px; }
 
+/* Početna: kompaktna mreža stavki u sekcijama Veterinar i Grooming */
+.hsvc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 1.15rem 0 1.35rem;
+}
+.svc-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: .8rem .75rem .85rem;
+  box-shadow: var(--shadow-sm);
+}
+.svc-tile--accent { background: var(--secondary); border-color: #BFDDC4; }
+.svc-tile__ic {
+  flex: none;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid #D4E6D6;
+}
+.svc-tile--accent .svc-tile__ic {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.svc-tile__title {
+  font-family: var(--font-sans);
+  font-size: .86rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+.svc-tile__text {
+  font-size: .78rem;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+}
+.svc-tile__badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary);
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+@media (min-width: 761px) {
+  .svc-tile__badge { position: absolute; top: 8px; right: 8px; }
+}
+@media (max-width: 760px) {
+  .hsvc { grid-template-columns: 1fr; gap: 8px; }
+  .svc-tile {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: center;
+    padding: .75rem .9rem;
+  }
+  .svc-tile__ic { grid-column: 1; grid-row: 1 / span 2; }
+  .svc-tile__badge { grid-column: 3; grid-row: 1; order: 0; margin: 0; justify-self: end; align-self: start; }
+  .svc-tile__title { grid-column: 2; grid-row: 1; }
+  .svc-tile:not(:has(.svc-tile__badge)) .svc-tile__title { grid-column: 2 / -1; }
+  .svc-tile__text { grid-column: 2 / -1; grid-row: 2; }
+}
+
+
 .split__btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .split__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 1rem; color: var(--primary-dark); font-weight: 600; font-size: .92rem; }
 .split__link svg { transition: transform .2s ease; }
@@ -1148,8 +1228,8 @@ a.contact__item:hover .contact__val { color: var(--primary-dark); }
 .reveal-pop { opacity: 0; transform: scale(.92); transition: opacity .5s ease, transform .5s ease; }
 .reveal-pop.is-visible { opacity: 1; transform: none; }
 
-.pcard:nth-child(2), .svc-card:nth-child(2), .hero-card:nth-child(2), .trust__item:nth-child(2), .dsec__card:nth-child(2), .perk:nth-child(2) { transition-delay: .06s; }
-.pcard:nth-child(3), .svc-card:nth-child(3), .trust__item:nth-child(3), .dsec__card:nth-child(3), .perk:nth-child(3) { transition-delay: .12s; }
+.pcard:nth-child(2), .svc-card:nth-child(2), .hero-card:nth-child(2), .trust__item:nth-child(2), .dsec__card:nth-child(2), .perk:nth-child(2), .svc-tile:nth-child(2) { transition-delay: .06s; }
+.pcard:nth-child(3), .svc-card:nth-child(3), .trust__item:nth-child(3), .dsec__card:nth-child(3), .perk:nth-child(3), .svc-tile:nth-child(3) { transition-delay: .12s; }
 .pcard:nth-child(4), .svc-card:nth-child(4), .perk:nth-child(4) { transition-delay: .18s; }
 .pcard:nth-child(5n), .svc-card:nth-child(5n) { transition-delay: .1s; }
 

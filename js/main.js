@@ -200,7 +200,7 @@
     });
   }
   function tagReveals() {
-    document.querySelectorAll(".section, .hero-card, .stat, .trust__item, .pcard, .svc-card, .dsec__card, .perk, .b2b__card")
+    document.querySelectorAll(".section, .hero-card, .stat, .trust__item, .pcard, .svc-card, .dsec__card, .perk, .b2b__card, .svc-tile")
       .forEach(function (el) { el.classList.add("reveal"); });
     document.querySelectorAll(".trust__icon, .hero-card__icon, .perk__ic, .svc__ic, .dsec__card .ticks")
       .forEach(function (el) { el.classList.add("reveal-pop"); });
