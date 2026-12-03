@@ -404,7 +404,7 @@ function openCatDropdown() {
   btn.setAttribute("aria-expanded", "true");
   document.getElementById("allFilters").classList.add("is-open");
   var active = list.querySelector(".is-active") || list.querySelector("[role=option]");
-  if (active) active.focus();
+  if (active) active.focus({ preventScroll: true });
 }
 
 function bindCatDropdown() {

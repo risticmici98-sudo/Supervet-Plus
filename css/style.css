@@ -541,6 +541,13 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 @media (max-width: 767px) {
   /* Razmak između sekcija na telefonu */
   .section { padding-block: 48px; }
+  .allproducts.section { padding-top: 0.85rem; padding-bottom: 2.4rem; }
+  .pp__intro { font-size: .95rem; line-height: 1.55; margin-top: .5rem; }
+  .pp__intro p { margin-bottom: .55rem; }
+  .pp__text .pp-toolbar { margin-top: .75rem; }
+  .pp__hero { margin-bottom: 1rem; gap: 1rem; }
+  .pp-dd__btn { min-height: 42px; padding: .45rem .85rem; }
+  .pp-dd__option { padding: .38rem .55rem; font-size: .82rem; }
   /* Filteri na telefonu: mreža dugmića u 2 kolone, bez horizontalnog skrola */
   .filters {
     display: grid;
@@ -727,12 +734,17 @@ body.menu-open { overflow: hidden; }
 /* =========================================================
    STRANICA SVI PROIZVODI
    ========================================================= */
+/* Manji razmak ispod headera da intro i kategorije stanu više na ekranu */
+.allproducts.section {
+  padding-top: clamp(0.85rem, 2vw, 1.35rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
 .pp__hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(1.4rem, 4vw, 3rem);
-  align-items: center;
-  margin-bottom: 1.6rem;
+  gap: clamp(1.2rem, 3.5vw, 2.5rem);
+  align-items: start;
+  margin-bottom: 1.25rem;
 }
 .pp__text {
   width: 100%;
@@ -745,12 +757,16 @@ body.menu-open { overflow: hidden; }
   max-width: 760px;
   color: var(--muted-foreground);
   font-size: 1.02rem;
-  line-height: 1.7;
-  margin: 1rem 0 0;
+  line-height: 1.65;
+  margin: .7rem 0 0;
   text-align: left;
 }
-.pp__intro p { margin: 0 0 .85rem; }
+.pp__intro p { margin: 0 0 .7rem; }
 .pp__intro p:last-child { margin-bottom: 0; }
+.pp__text .pp-toolbar {
+  margin: 1rem 0 0;
+  width: 100%;
+}
 .pp__media {
   margin: 0;
   min-width: 0;
@@ -796,6 +812,7 @@ body.menu-open { overflow: hidden; }
 .pp-dd__value { flex: 1 1 auto; min-width: 0; font-weight: 700; color: var(--foreground); }
 .pp-dd__chevron { flex: none; color: var(--primary-dark); transition: transform .18s ease; }
 .pp-dd.is-open .pp-dd__chevron { transform: rotate(180deg); }
+.pp-dd__list[hidden] { display: none !important; }
 .pp-dd__list {
   position: absolute;
   z-index: 20;
@@ -809,9 +826,9 @@ body.menu-open { overflow: hidden; }
   overflow: visible;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  gap: 1px;
   margin: 0;
-  padding: .4rem;
+  padding: .3rem;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -822,13 +839,13 @@ body.menu-open { overflow: hidden; }
   display: block;
   width: auto;
   min-width: 0;
-  padding: .5rem .75rem;
+  padding: .42rem .7rem;
   border-radius: var(--radius);
-  font-size: .88rem;
+  font-size: .86rem;
   font-weight: 600;
   color: var(--foreground);
   cursor: pointer;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 .pp-dd__option:first-child {
   grid-column: 1 / -1;
@@ -963,10 +980,32 @@ body.menu-open { overflow: hidden; }
 
   .hero { padding-top: 10px; }
   .hero__grid { gap: 10px; }
-  /* Tekst do adrese prvi na ekranu; slika ostaje, samo ide ispod adrese */
-  .hero__main { display: flex; flex-direction: column; }
-  .hero__img { order: 2; max-height: none; aspect-ratio: 4 / 3; object-position: center top; object-fit: cover; }
-  .hero__overlay { order: 1; }
+  /* Tekst, dugme, status, adresa, pa slika u kartici; kartica puni prvi ekran */
+  .hero__main {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 56px - 10px);
+  }
+  .hero__main > picture {
+    display: block;
+    order: 2;
+    flex: 1 1 auto;
+    position: relative;
+    min-height: 160px;
+    width: 100%;
+  }
+  .hero__img {
+    order: 2;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .hero__overlay { order: 1; flex: 0 0 auto; }
   .hero__copy { padding: 14px 16px 16px; }
   .hero .eyebrow { margin-bottom: 8px; }
   .hero__title { font-size: clamp(23px, 6.4vw, 29px); line-height: 1.12; margin: 0; }
@@ -1190,7 +1229,7 @@ body.menu-open { overflow: hidden; }
 .split__inner > *, .about__inner > * { min-width: 0; }
 .split__media { max-width: 100%; }
 @media (max-width: 600px) {
-  .header__inner { height: 55px; gap: 10px; }
+  .header__inner { height: 56px; gap: 10px; }
   .brand { position: static; transform: none; margin-left: 4px; }
   .header__actions { margin-left: auto; }
 }
@@ -1746,3 +1785,16 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .page-home main > section:not(.hero):nth-of-type(even) { background-color: var(--section-b); }
 .page-home main > .split,
 .page-home main > .split--reverse { border-block: none; }
+
+
+/* Kategorije: na uskom i nižem telefonu cela lista staje u prvi ekran */
+@media (max-width: 380px) {
+  .allproducts.section { padding-top: 0.5rem; }
+  .allproducts .pp__text .eyebrow { margin-bottom: 8px; }
+  .allproducts .section__title { font-size: 1.55rem; line-height: 1.15; }
+  .pp__intro { font-size: .88rem; line-height: 1.45; margin-top: .4rem; }
+  .pp__intro p { margin-bottom: .4rem; }
+  .pp__text .pp-toolbar { margin-top: .5rem; }
+  .pp-dd__option { padding: .3rem .5rem; font-size: .8rem; }
+  .pp-dd__option:last-child { grid-column: 1 / -1; }
+}
