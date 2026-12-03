@@ -1147,7 +1147,7 @@ body.menu-open { overflow: hidden; }
 }
 .contact__card {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0;
   background: var(--card);
   border: 1px solid var(--border);
@@ -1169,7 +1169,8 @@ body.menu-open { overflow: hidden; }
   align-items: flex-start;
   gap: 12px;
   margin: 0;
-  padding: 1rem 1.15rem;
+  padding: 1rem 1.5rem;
+  box-sizing: border-box;
   min-width: 0;
   align-self: stretch;
   background: var(--secondary);
@@ -1182,15 +1183,22 @@ body.menu-open { overflow: hidden; }
   background: #fff;
   color: var(--primary-dark);
 }
-.contact__hours-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.contact__hours-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
 .contact__hours-line {
   margin: 0;
-  font-size: .92rem;
+  font-size: .9rem;
   font-weight: 650;
   color: var(--foreground);
   line-height: 1.4;
-  white-space: nowrap;
+  white-space: normal;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.35em;
+  row-gap: 0;
+  min-width: 0;
 }
+.contact__hours-days,
+.contact__hours-time { flex: 0 0 auto; white-space: nowrap; }
 .contact__item .status { display: none; }
 .contact__item {
   display: flex;
@@ -1254,7 +1262,12 @@ a.contact__item:hover .contact__val { color: var(--primary-dark); }
   .contact__layout { margin-top: .85rem; }
 }
 
-@media (max-width: 760px) {
+@media (min-width: 901px) and (max-width: 1279px) {
+  .contact__layout { grid-template-columns: 1fr 1.2fr; }
+  .contact__hours-line { font-size: .85rem; }
+}
+
+@media (max-width: 900px) {
   .contact__layout { grid-template-columns: 1fr; }
   .contact__card { grid-template-columns: 1fr; }
   .contact__hours {

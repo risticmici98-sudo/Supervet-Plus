@@ -180,6 +180,10 @@ window.I18N = {
     footer_addr: "Oslobođenja 10, 15000 Šabac",
     hours_weekdays: "Ponedeljak - Petak: 9-19h",
     hours_saturday: "Subota: 9-15h",
+    hours_weekdays_days: "Ponedeljak - Petak:",
+    hours_weekdays_time: "9-19h",
+    hours_saturday_days: "Subota:",
+    hours_saturday_time: "9-15h",
     footer_rights: "Sva prava zadržana.",
     map_title: "Otvori u Google mapama",
 
@@ -351,6 +355,10 @@ window.I18N = {
     footer_addr: "Oslobođenja 10, 15000 Šabac",
     hours_weekdays: "Monday - Friday: 9am-7pm",
     hours_saturday: "Saturday: 9am-3pm",
+    hours_weekdays_days: "Monday - Friday:",
+    hours_weekdays_time: "9am-7pm",
+    hours_saturday_days: "Saturday:",
+    hours_saturday_time: "9am-3pm",
     footer_rights: "All rights reserved.",
     map_title: "Open in Google Maps",
 
