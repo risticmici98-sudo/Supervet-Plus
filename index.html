@@ -33,6 +33,7 @@
         <ul class="nav__list">
           <li><a class="nav__link" href="#proizvodi" data-i18n="nav_products">Proizvodi</a></li>
           <li><a class="nav__link" href="#distribucija" data-i18n="nav_dist">Distribucija</a></li>
+          <li><a class="nav__link" href="#robna-marka" data-i18n="nav_brand">Robna marka</a></li>
           <li><a class="nav__link" href="#veterinar" data-i18n="nav_vet">Veterinar</a></li>
           <li><a class="nav__link" href="#grooming" data-i18n="nav_grooming">Grooming</a></li>
           <li><a class="nav__link" href="usluge.html" data-i18n="nav_services">Usluge</a></li>
@@ -152,6 +153,20 @@
       </div>
     </section>
 
+    <!-- ============ PRIRODNI PROIZVODI (zvanični brand tekst) ============ -->
+    <section class="section brandstory" id="prirodni-proizvodi">
+      <div class="container brandstory__inner">
+        <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="brand_eyebrow">Nega, higijena, lepota, zaštita</span></p>
+        <h2 class="section__title" data-i18n="brand_title">Kolekcija za pse i mačke</h2>
+        <p class="brandstory__kicker" data-i18n="brand_kicker">Prirodni proizvodi</p>
+        <div class="brandstory__copy" data-i18n-html="brand_html">
+          <p>Supervet plus proizvodi su nastali kao rezultat dugogodišnjeg rada u oblasti veterine, nege i higijene kućnih ljubimaca.</p>
+          <p>Formulisali smo i proizveli prirodne proizvode za negu pasa i mačaka, njihovu higijenu i zaštitu prostora u kojem borave. Linija proizvoda je kreirana na bazi prirodnih sastojaka, bezbednih za životinje, ljude i životnu sredinu.</p>
+          <p>Zahvaljujući iskustvu i zalaganju našeg stručnog tima, nudimo efikasne i ekološke proizvode.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROIZVODI (top 5) ============ -->
     <section class="section products" id="proizvodi">
       <div class="container">
@@ -174,34 +189,50 @@
       </div>
     </section>
 
-    <!-- ============ DISTRIBUCIJA I ROBNA MARKA ============ -->
+    <!-- ============ DISTRIBUCIJA ============ -->
     <section class="section dsec" id="distribucija">
       <div class="container">
         <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="dsec_eyebrow">SARADNJA</span></p>
-        <h2 class="section__title" data-i18n="dsec_title">Za pet shopove, ambulante i salone</h2>
-        <p class="section__lead" data-i18n="dsec_lead">Naše proizvode možete imati u svojoj ponudi, ili ih možemo napraviti pod Vašim imenom.</p>
-        <div class="dsec__grid">
-          <article class="dsec__card">
-            <h3 class="dsec__card-title" data-i18n="dsec_dist_t">Distribucija</h3>
-            <p class="dsec__card-text" data-i18n="dsec_dist_d">Radimo sa pet shopovima, veterinarskim ambulantama, salonima i apotekama koje žele proverene proizvode za negu i zaštitu ljubimaca.</p>
-            <ul class="ticks dsec__ticks">
-              <li data-i18n="dsec_dist_1">Proizvodi za negu, higijenu i prirodnu zaštitu</li>
-              <li data-i18n="dsec_dist_2">Profesionalna pakovanja od 5L za grooming salone</li>
-              <li data-i18n="dsec_dist_3">Dogovor o uslovima ako prvi put uvodite našu liniju</li>
-            </ul>
-          </article>
-          <article class="dsec__card">
-            <h3 class="dsec__card-title" data-i18n="dsec_brand_t">Robna marka</h3>
-            <p class="dsec__card-text" data-i18n="dsec_brand_d">Možemo da napravimo proizvode pod Vašim imenom, po meri Vašeg brenda.</p>
-            <ul class="ticks dsec__ticks">
-              <li data-i18n="dsec_brand_1">Proveren kvalitet i bezbednost proizvoda</li>
-              <li data-i18n="dsec_brand_2">Formule i dizajn pakovanja prilagođeni Vama</li>
-              <li data-i18n="dsec_brand_3">Pratimo Vas od ideje do gotovog proizvoda</li>
-            </ul>
-          </article>
+        <h2 class="section__title" data-i18n="dsec_dist_t">Zainteresovani za distribuciju?</h2>
+        <div class="dsec__media">
+          <img src="assets/images/distribucija.webp" alt="Distribucija Supervet Plus proizvoda" data-i18n-alt="dsec_img_alt" width="1600" height="974" loading="lazy" decoding="async" />
+        </div>
+        <div class="dsec__copy dsec__copy--wide" data-i18n-html="dsec_dist_html">
+          <p>Ako prepoznajete kvalitet i želite da u svoju ponudu uvrstite proverene kozmetičke i higijenske proizvode za kućne ljubimce, rado ćemo razgovarati sa Vama.</p>
+          <p>Supervet plus je otvoren za saradnju sa distributerima, prodavnicama, salonima i veterinarskim apotekama koje žele da svojim klijentima ponude nešto više.</p>
+          <p>Postanite deo naše distributivne mreže i zajedno širimo dobar glas o proizvodima koji brinu o zdravlju i lepoti ljubimaca.</p>
+          <p>Kontaktirajte nas, radujemo se mogućoj saradnji.</p>
         </div>
         <div class="dsec__cta">
           <a class="btn btn--primary btn--pill btn--lg" href="?tema=dist#kontakt" data-i18n="vet_send">Pošaljite upit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROBNA MARKA ============ -->
+    <section class="section dsec" id="robna-marka">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="nav_brand">Robna marka</span></p>
+        <h2 class="section__title" data-i18n="dsec_brand_t">Vaša robna marka, naš kvalitet</h2>
+        <div class="dsec__media">
+          <img src="assets/images/robna-marka.webp" alt="Robna marka Supervet Plus" data-i18n-alt="dsec_brand_img_alt" width="2000" height="662" loading="lazy" decoding="async" />
+        </div>
+        <div class="dsec__copy dsec__copy--wide" data-i18n-html="dsec_brand_html">
+          <p>U kompaniji Supervet plus verujemo da kvalitet i briga za kućne ljubimce dolaze u raznim oblicima, pa i pod različitim imenima. Zato Vam nudimo mogućnost da zajedno kreiramo proizvode koji će nositi Vašu robnu marku, a biti izrađeni u skladu sa najvišim standardima koje mi svakodnevno primenjujemo.</p>
+          <p>Bez obzira da li ste već poznati na tržištu ili tek pravite svoje prve korake, tu smo da Vam pomognemo u razvoju i proizvodnji kozmetičkih i higijenskih preparata za pse i mačke, po meri Vašeg brenda.</p>
+          <p>Mi obezbeđujemo:</p>
+        </div>
+        <ul class="ticks dsec__ticks">
+          <li data-i18n="dsec_brand_1">Proveren kvalitet i sigurnost proizvoda</li>
+          <li data-i18n="dsec_brand_2">Fleksibilnost u formulacijama i dizajnu pakovanja</li>
+          <li data-i18n="dsec_brand_3">Podršku tokom celog procesa, od ideje do gotovog proizvoda</li>
+        </ul>
+        <div class="dsec__copy dsec__copy--wide" data-i18n-html="dsec_brand_after">
+          <p>Ako imate ideju, a tražite pravog partnera koji će je pretvoriti u stvarnost, Supervet plus je tu za Vas.</p>
+          <p>Kontaktirajte nas i stvorimo zajedno nešto posebno, za ljubimce koji zaslužuju najbolje.</p>
+        </div>
+        <div class="dsec__cta">
+          <a class="btn btn--primary btn--pill btn--lg" href="?tema=brand#kontakt" data-i18n="vet_send">Pošaljite upit</a>
         </div>
       </div>
     </section>
@@ -347,7 +378,8 @@
                     <option value="Proizvodi" data-i18n="topic_products">Proizvodi</option>
                     <option value="Veterinar" data-i18n="topic_vet">Veterinar</option>
                     <option value="Grooming" data-i18n="topic_grooming">Grooming</option>
-                    <option value="Distribucija i robna marka" data-i18n="topic_dist">Distribucija i robna marka</option>
+                    <option value="Distribucija" data-i18n="topic_dist">Distribucija</option>
+                    <option value="Robna marka" data-i18n="topic_brand">Robna marka</option>
                     <option value="Drugo" data-i18n="topic_other">Drugo</option>
                   </select>
                 </label>
@@ -400,6 +432,7 @@
         <a href="usluge.html#veterinar" data-i18n="nav_vet">Veterinar</a>
         <a href="usluge.html#grooming" data-i18n="nav_grooming">Grooming</a>
         <a href="#distribucija" data-i18n="nav_dist">Distribucija</a>
+        <a href="#robna-marka" data-i18n="nav_brand">Robna marka</a>
         <a href="#kontakt" data-i18n="nav_contact">Kontakt</a>
       </nav>
 

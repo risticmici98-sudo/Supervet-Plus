@@ -37,7 +37,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
   /* ----- Aktivan link u navigaciji na skrol ----- */
-  var sections = ["proizvodi", "veterinar", "grooming", "distribucija", "kontakt"]
+  var sections = ["proizvodi", "distribucija", "robna-marka", "veterinar", "grooming", "kontakt"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
@@ -122,7 +122,8 @@
       if (tema) {
         var topicSel = form.querySelector('select[name="topic"]');
         var temaMap = {
-          dist: "Distribucija i robna marka", distribucija: "Distribucija i robna marka",
+          dist: "Distribucija", distribucija: "Distribucija",
+          brand: "Robna marka", robna: "Robna marka", "robna-marka": "Robna marka",
           proizvodi: "Proizvodi", veterinar: "Veterinar", grooming: "Grooming"
         };
         var temaVal = temaMap[tema.toLowerCase()] || tema;
