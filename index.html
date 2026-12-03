@@ -100,7 +100,26 @@
               <svg width="30" height="30" viewBox="0 0 24 24"><path d="M6 3v5a4 4 0 0 0 8 0V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="15" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 12v1a6 6 0 0 0 6 6v-1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </span>
             <h2 class="hero-card__title" data-i18n="card_vet_title">Veterinar</h2>
-            <p class="hero-card__text" data-i18n="card_vet_text">Pregledi, vakcinacija i saveti</p>
+            <ul class="hero-card__list">
+              <li>
+                <span class="hero-card__li-ic" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h6l2 2h4v14H4V4h4z"/><path d="M8 11h8M8 15h5"/></svg>
+                </span>
+                <span data-i18n="card_vet_1">Pregledi</span>
+              </li>
+              <li>
+                <span class="hero-card__li-ic" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.2 3.8l6 6"/><path d="M16.2 5.8L8.5 13.5l-2.3 4.6 4.6-2.3 7.7-7.7"/><path d="M9.2 12.8l2.2 2.2"/><path d="M19.4 2.6l2 2"/></svg>
+                </span>
+                <span data-i18n="card_vet_2">Vakcinacija</span>
+              </li>
+              <li>
+                <span class="hero-card__li-ic" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v10H8l-3 3V6z"/></svg>
+                </span>
+                <span data-i18n="card_vet_3">Saveti</span>
+              </li>
+            </ul>
           </div>
           <span class="hero-card__go" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
@@ -117,7 +136,26 @@
               <svg width="30" height="30" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="17.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.7 8.3 20 18M8.7 15.7 20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </span>
             <h2 class="hero-card__title" data-i18n="card_groom_title">Grooming</h2>
-            <p class="hero-card__text" data-i18n="card_groom_text">Šišanje, kupanje i nega dlake</p>
+            <ul class="hero-card__list">
+              <li>
+                <span class="hero-card__li-ic" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.2"/><path d="M8 8.2L19.5 19.5"/><path d="M14.5 8.2L8.8 14"/><circle cx="18" cy="7" r="2.2"/><path d="M16.2 8.6L6.5 19.5"/></svg>
+                </span>
+                <span data-i18n="card_groom_1">Šišanje</span>
+              </li>
+              <li>
+                <span class="hero-card__li-ic" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s4 5.2 4 8.2A4 4 0 0 1 8 11.2C8 8.2 12 3 12 3z"/><path d="M9 18.5h6M10 21h4"/></svg>
+                </span>
+                <span data-i18n="card_groom_2">Kupanje</span>
+              </li>
+              <li>
+                <span class="hero-card__li-ic" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M6.2 18.8l3-3"/><path d="M8.6 16.4l7.2-7.2a1.85 1.85 0 0 1 2.62 2.62l-7.2 7.2"/><path d="M14.6 10.4l2.4 2.4"/><path d="M7.6 15.4l1.8 1.8"/></svg>
+                </span>
+                <span data-i18n="card_groom_3">Nega dlake</span>
+              </li>
+            </ul>
           </div>
           <span class="hero-card__go" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
@@ -193,7 +231,10 @@
             </div>
             <div class="dsec__cta">
               <a class="btn btn--primary btn--pill btn--lg" href="?tema=dist#kontakt" data-i18n="vet_send">Pošaljite upit</a>
-              <a class="btn btn--outline btn--pill btn--lg" href="tel:+381640362230" data-i18n="call_btn">Pozovite</a>
+              <a class="btn btn--outline btn--pill btn--lg" href="tel:+381640362230">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z" fill="currentColor"/></svg>
+                <span data-i18n="call_btn">Pozovite</span>
+              </a>
             </div>
           </div>
         </div>
@@ -226,7 +267,10 @@
             </div>
             <div class="dsec__cta">
               <a class="btn btn--primary btn--pill btn--lg" href="?tema=brand#kontakt" data-i18n="vet_send">Pošaljite upit</a>
-              <a class="btn btn--outline btn--pill btn--lg" href="tel:+381640362230" data-i18n="call_btn">Pozovite</a>
+              <a class="btn btn--outline btn--pill btn--lg" href="tel:+381640362230">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z" fill="currentColor"/></svg>
+                <span data-i18n="call_btn">Pozovite</span>
+              </a>
             </div>
           </div>
         </div>
@@ -309,7 +353,7 @@
             </div>
             <div class="svc-tile">
               <span class="svc-tile__ic" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l3.5-3.5"/><path d="M8 17l9.2-9.2a2.2 2.2 0 0 1 3.1 3.1L11.1 20"/><path d="M15.2 9.2l3.1 3.1"/><path d="M6.5 15.5l2 2"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M6.2 18.8l3-3"/><path d="M8.6 16.4l7.2-7.2a1.85 1.85 0 0 1 2.62 2.62l-7.2 7.2"/><path d="M14.6 10.4l2.4 2.4"/><path d="M7.6 15.4l1.8 1.8"/></svg>
               </span>
               <h3 class="svc-tile__title" data-i18n="groom_tick_3">Četkanje i nega dlake i kože</h3>
             </div>
@@ -377,6 +421,7 @@
           </div>
           <div class="contact__side">
             <div class="contact__card">
+              <div class="contact__col">
               <a class="contact__item" href="tel:+381640362230">
                 <span class="contact__ic" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z" fill="currentColor"/></svg>
@@ -404,15 +449,16 @@
                   <span class="contact__val" data-i18n="hero_addr">Oslobođenja 10, Šabac</span>
                 </span>
               </a>
-              <div class="contact__item">
+              </div>
+              <div class="contact__hours">
                 <span class="contact__ic" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                <span class="contact__item-body">
+                <div class="contact__hours-body">
                   <span class="contact__lbl" data-i18n="contact_hours_label">Radno vreme</span>
-                  <span class="contact__val"><span data-i18n="hours_weekdays">Ponedeljak - Petak: 9-19h</span><br/><span data-i18n="hours_saturday">Subota: 9-15h</span></span>
-                  <span class="status"><span class="status__dot" aria-hidden="true"></span><span class="status__text"></span></span>
-                </span>
+                  <p class="contact__hours-line" data-i18n="hours_weekdays">Ponedeljak - Petak: 9-19h</p>
+                  <p class="contact__hours-line" data-i18n="hours_saturday">Subota: 9-15h</p>
+                </div>
               </div>
             </div>
             <div class="contact__map">
@@ -423,7 +469,7 @@
               </a>
             </div>
           </div>
-                </div>
+        </div>
       </div>
     </section>
   </main>
@@ -433,7 +479,7 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <img class="footer__logo" src="assets/images/logo-transparent.webp" alt="Supervet Plus logo" width="141" height="56" loading="lazy" />
-        <p data-i18n="footer_about">Veterinarska ambulanta, pet shop i salon za šišanje u Šapcu. Tu su i naši prirodni proizvodi za pse i mačke.</p>
+        <p data-i18n="footer_about">Naši prirodni proizvodi, stručni veterinar i grooming na jednom mestu, u Šapcu.</p>
         <div class="socials" aria-label="Društvene mreže">
           <a href="https://www.instagram.com/supervet.plus/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></svg></a>
           <a href="https://facebook.com/supervetplus" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M14 8.5V7c0-.7.4-1 1.2-1H17V3h-2.4C12.3 3 11 4.4 11 6.6V8.5H9V12h2v9h3v-9h2.3l.5-3.5z" fill="currentColor"/></svg></a>

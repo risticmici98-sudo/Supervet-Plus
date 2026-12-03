@@ -51,9 +51,13 @@ window.I18N = {
 
     /* Hero kartice */
     card_vet_title: "Veterinar",
-    card_vet_text: "Pregledi, vakcinacija i saveti",
+    card_vet_1: "Pregledi",
+    card_vet_2: "Vakcinacija",
+    card_vet_3: "Saveti",
     card_groom_title: "Grooming",
-    card_groom_text: "Šišanje, kupanje i nega dlake",
+    card_groom_1: "Šišanje",
+    card_groom_2: "Kupanje",
+    card_groom_3: "Nega dlake",
     aria_vet: "Pogledajte veterinarske usluge",
     aria_groom: "Pogledajte usluge šišanja",
     vet_img_alt: "Veterinar pregleda zlatnog retrivera",
@@ -172,7 +176,7 @@ window.I18N = {
     dsec_more: "Saznajte više o distribuciji i robnoj marki",
 
     /* Footer */
-    footer_about: "Veterinarska ambulanta, pet shop i salon za šišanje u Šapcu. Tu su i naši prirodni proizvodi za pse i mačke.",
+    footer_about: "Naši prirodni proizvodi, stručni veterinar i grooming na jednom mestu, u Šapcu.",
     footer_products_h: "Proizvodi",
     footer_services_h: "Usluge",
     footer_contact_h: "Kontakt",
@@ -231,9 +235,13 @@ window.I18N = {
     hero_img_alt: "Supervet Plus products for dogs and cats, with a dog and cat behind them",
 
     card_vet_title: "Veterinary",
-    card_vet_text: "Check-ups, vaccines and advice",
+    card_vet_1: "Check-ups",
+    card_vet_2: "Vaccinations",
+    card_vet_3: "Advice",
     card_groom_title: "Grooming",
-    card_groom_text: "Trimming, bathing and coat care",
+    card_groom_1: "Grooming",
+    card_groom_2: "Bathing",
+    card_groom_3: "Coat care",
     aria_vet: "See our vet services",
     aria_groom: "See our grooming services",
     vet_img_alt: "Veterinarian examining a golden retriever",
@@ -343,7 +351,7 @@ window.I18N = {
     dsec_brand_after: '<p>If you have an idea and are looking for the right partner to turn it into reality, Supervet Plus is here for you.</p><p>Get in touch, and together we can create something special, for pets who deserve the best.</p>',
     dsec_more: "Read more about distribution and private label",
 
-    footer_about: "A vet clinic, pet shop and grooming salon in Šabac. Our own natural products for dogs and cats are here too.",
+    footer_about: "Our natural products, an expert vet and grooming all in one place, in Šabac.",
     footer_products_h: "Products",
     footer_services_h: "Services",
     footer_contact_h: "Contact",
