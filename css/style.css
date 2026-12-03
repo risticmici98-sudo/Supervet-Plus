@@ -801,27 +801,37 @@ body.menu-open { overflow: hidden; }
   z-index: 20;
   top: calc(100% + 6px);
   left: 0;
-  right: 0;
+  right: auto;
   min-width: 100%;
-  max-height: min(70vh, 420px);
-  overflow: auto;
+  width: max(100%, min(34rem, calc(100vw - 48px)));
+  max-width: min(36rem, calc(100vw - 32px));
+  max-height: none;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
   margin: 0;
   padding: .4rem;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
+  box-sizing: border-box;
 }
 .pp-dd__option {
   display: block;
-  width: 100%;
-  padding: .65rem .85rem;
+  width: auto;
+  min-width: 0;
+  padding: .5rem .75rem;
   border-radius: var(--radius);
-  font-size: .92rem;
+  font-size: .88rem;
   font-weight: 600;
   color: var(--foreground);
   cursor: pointer;
-  line-height: 1.35;
+  line-height: 1.3;
+}
+.pp-dd__option:first-child {
+  grid-column: 1 / -1;
 }
 .pp-dd__option:hover,
 .pp-dd__option:focus {
@@ -858,6 +868,16 @@ body.menu-open { overflow: hidden; }
   .pp-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
   .pp-dd { min-width: 0; width: 100%; }
   .pp-dd__btn { width: 100%; }
+  .pp-dd__list {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: 1fr 1fr;
+  }
   .pp-count { margin-left: 0; }
 }
 .pcard-grid {
@@ -906,12 +926,7 @@ body.menu-open { overflow: hidden; }
 .contact__line { display: flex; align-items: center; gap: 10px; color: var(--muted-foreground); margin-top: .9rem; }
 .contact__line svg { color: var(--primary); flex: none; }
 .contact__line:hover { color: var(--foreground); }
-.contact__hours { display: flex; gap: 10px; margin-top: 0; }
-.contact__hours > svg { color: var(--primary); flex: none; margin-top: 2px; }
-.contact__hours-body { display: flex; flex-direction: column; gap: 2px; }
-.contact__hours-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--foreground); }
-.contact__hours-val { font-size: .9rem; color: var(--muted-foreground); }
-.contact__hours .status { margin-top: 4px; font-size: .85rem; }
+/* Hours in the contact card use .contact__item styles (see .contact__card). */
 .contact__map { margin-top: 1.3rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); line-height: 0; }
 .contact__map iframe { display: block; border: 0; }
 
@@ -948,10 +963,11 @@ body.menu-open { overflow: hidden; }
 
   .hero { padding-top: 10px; }
   .hero__grid { gap: 10px; }
-  /* Slika niža (26svh); kadar pomeren naniže da se vide i ljubimci i proizvodi */
-  /* 4/3 kao mobilna slika, bez odsecanja glave psa */
-  .hero__img { max-height: none; aspect-ratio: 4 / 3; object-position: center top; object-fit: cover; }
-  .hero__copy { padding: 14px 16px; }
+  /* Tekst do adrese prvi na ekranu; slika ostaje, samo ide ispod adrese */
+  .hero__main { display: flex; flex-direction: column; }
+  .hero__img { order: 2; max-height: none; aspect-ratio: 4 / 3; object-position: center top; object-fit: cover; }
+  .hero__overlay { order: 1; }
+  .hero__copy { padding: 14px 16px 16px; }
   .hero .eyebrow { margin-bottom: 8px; }
   .hero__title { font-size: clamp(23px, 6.4vw, 29px); line-height: 1.12; margin: 0; }
   /* Na telefonu jedna kratka rečenica */
@@ -1259,6 +1275,9 @@ body.menu-open { overflow: hidden; }
 .contact__card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  justify-items: stretch;
   gap: 0;
   background: var(--card);
   border: 1px solid var(--border);
@@ -1268,50 +1287,28 @@ body.menu-open { overflow: hidden; }
   overflow: hidden;
   flex: none;
 }
-.contact__col {
-  display: flex;
-  flex-direction: column;
-  gap: .85rem;
+.contact__card > .contact__item {
+  min-width: 0;
   padding: 1rem 1.15rem;
-  min-width: 0;
-}
-.contact__col + .contact__col {
-  border-left: 1px solid var(--border);
-}
-.contact__hours {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  gap: 8px;
-  margin: 0;
-  padding: .9rem 1.25rem;
   box-sizing: border-box;
-  min-width: 0;
-  flex: 0 0 auto;
-  align-self: stretch;
-  background: var(--secondary);
+  margin: 0;
+  background: none;
   border: none;
-  border-radius: 18px;
+  border-radius: 0;
 }
-.contact__hours-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.contact__card > :nth-child(odd) {
+  border-right: 1px solid var(--border);
 }
-.contact__hours .contact__ic {
-  width: 36px;
-  height: 36px;
-  background: #fff;
-  color: var(--primary-dark);
+.contact__card > :nth-child(n+3) {
+  border-top: 1px solid var(--border);
 }
-.contact__hours-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-left: 0; }
+.contact__hours-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0; }
 .contact__hours-line {
   margin: 0;
   font-size: .9rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--foreground);
-  line-height: 1.4;
+  line-height: 1.35;
   white-space: normal;
   display: flex;
   flex-wrap: wrap;
@@ -1391,15 +1388,15 @@ a.contact__item:hover .contact__val { color: var(--primary-dark); }
 
 @media (max-width: 900px) {
   .contact__layout { grid-template-columns: 1fr; }
-  .contact__col + .contact__col { border-left: none; border-top: 1px solid var(--border); }
-  .contact__card { grid-template-columns: 1fr; }
-  .contact__hours {
-    border: none;
-    border-radius: 18px;
-    margin: 0;
-    flex: 0 0 auto;
-  }
   .contact__map, .contact__map iframe { min-height: 220px; }
+}
+
+@media (max-width: 600px) {
+  .contact__card { grid-template-columns: 1fr; }
+  .contact__card > :nth-child(odd) { border-right: none; }
+  .contact__card > :nth-child(n+3) { border-top: none; }
+  .contact__card > .contact__item + .contact__item { border-top: 1px solid var(--border); }
+  .contact__card > .contact__item { padding: 1rem 1.15rem; }
 }
 
 
