@@ -860,8 +860,14 @@ body.menu-open { overflow: hidden; }
   .pp-dd__btn { width: 100%; }
   .pp-count { margin-left: 0; }
 }
-.pcard-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-.pcard-grid .pcard { flex: 0 1 calc((100% - 60px) / 4); max-width: calc((100% - 60px) / 4); }
+.pcard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  justify-content: start;
+  justify-items: stretch;
+}
+.pcard-grid .pcard { width: auto; max-width: none; min-width: 0; }
 
 /* Distribucija / Robna marka */
 .b2b__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -920,13 +926,13 @@ body.menu-open { overflow: hidden; }
    ========================================================= */
 @media (max-width: 1024px) {
   .top5-grid { grid-template-columns: repeat(3, 1fr); }
-  .pcard-grid .pcard { flex-basis: calc((100% - 40px) / 3); max-width: calc((100% - 40px) / 3); }
+  .pcard-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contact__grid { grid-template-columns: 1fr; }
   .contact__info { order: 2; }
 }
 @media (max-width: 760px) {
   .top5-grid { grid-template-columns: repeat(2, 1fr); }
-  .pcard-grid .pcard { flex-basis: calc((100% - 20px) / 2); max-width: calc((100% - 20px) / 2); }
+  .pcard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .b2b__grid { grid-template-columns: 1fr; }
   /* dugme „Pogledajte sve” ispod kartica, preko cele širine */
   .top5__all { display: none; }
@@ -958,7 +964,7 @@ body.menu-open { overflow: hidden; }
   .hero__cards { margin-top: 10px; }
 
   .top5-grid { grid-template-columns: 1fr; }
-  .pcard-grid .pcard { flex-basis: 100%; max-width: 100%; }
+  .pcard-grid { grid-template-columns: 1fr; }
   .partner-band__inner { flex-direction: column; align-items: flex-start; }
   .contact__phone { font-size: 1.3rem; }
 }
@@ -1269,6 +1275,9 @@ body.menu-open { overflow: hidden; }
   padding: 1rem 1.15rem;
   min-width: 0;
 }
+.contact__col + .contact__col {
+  border-left: 1px solid var(--border);
+}
 .contact__hours {
   display: flex;
   flex-direction: column;
@@ -1276,13 +1285,14 @@ body.menu-open { overflow: hidden; }
   justify-content: center;
   gap: 8px;
   margin: 0;
-  padding: 1rem 1.5rem;
+  padding: .9rem 1.25rem;
   box-sizing: border-box;
   min-width: 0;
+  flex: 0 0 auto;
   align-self: stretch;
   background: var(--secondary);
   border: none;
-  border-radius: 0 24px 24px 0;
+  border-radius: 18px;
 }
 .contact__hours-head {
   display: flex;
@@ -1295,7 +1305,7 @@ body.menu-open { overflow: hidden; }
   background: #fff;
   color: var(--primary-dark);
 }
-.contact__hours-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-left: calc(36px + 12px); }
+.contact__hours-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-left: 0; }
 .contact__hours-line {
   margin: 0;
   font-size: .9rem;
@@ -1381,11 +1391,13 @@ a.contact__item:hover .contact__val { color: var(--primary-dark); }
 
 @media (max-width: 900px) {
   .contact__layout { grid-template-columns: 1fr; }
+  .contact__col + .contact__col { border-left: none; border-top: 1px solid var(--border); }
   .contact__card { grid-template-columns: 1fr; }
   .contact__hours {
     border: none;
-    border-radius: 0 0 24px 24px;
+    border-radius: 18px;
     margin: 0;
+    flex: 0 0 auto;
   }
   .contact__map, .contact__map iframe { min-height: 220px; }
 }
@@ -1541,33 +1553,21 @@ a.contact__item:hover .contact__val { color: var(--primary-dark); }
 .top5__all-phone { display: none; }
 @media (max-width: 760px) {
   .top5__all { display: none; }
-  .top5__all-mobile { display: none; }
+  .top5__all-phone { display: none; }
+  .top5__all-mobile { display: inline-flex; justify-content: center; width: 100%; margin-top: 1.4rem; }
   #proizvodi .section__head-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
+    display: block;
     width: 100%;
     min-width: 0;
     max-width: 100%;
   }
   #proizvodi .section__head-top .eyebrow {
     white-space: nowrap;
-    flex: none;
     margin: 0;
     min-width: 0;
   }
   .top5__all-phone {
-    display: inline-flex;
-    align-items: center;
-    flex: none;
-    margin: 0;
-    padding: .35rem .65rem;
-    font-size: .72rem;
-    font-weight: 600;
-    white-space: nowrap;
-    max-width: 100%;
+    display: none;
   }
   .products .section__head, .products .section__head > div {
     min-width: 0;
@@ -1622,6 +1622,10 @@ a.contact__item:hover .contact__val { color: var(--primary-dark); }
   .dsec__cta { margin-top: 1.15rem; padding-top: 0; }
 }
 
+#robna-marka .dsec__title,
+#robna-marka .section__title {
+  line-height: 1.15;
+}
 #robna-marka.section { padding-block: clamp(1.6rem, 3.5vw, 2.8rem); }
 #robna-marka .dsec__copy { margin-top: .75rem; }
 #robna-marka .dsec__ticks { margin: 0.7rem 0 0; }
