@@ -66,7 +66,7 @@ window.I18N = {
 
     /* Proizvodi — početna (top 5) */
     products_eyebrow: "NAŠA PONUDA",
-    top5_title: "Naših top 5 proizvoda",
+    top5_title: "Top 5 proizvoda",
     top5_viewall: "Pogledajte sve proizvode",
     top5_viewall_phone: "Pogledaj sve proizvode",
     product_detail: "Detaljnije",
@@ -77,7 +77,8 @@ window.I18N = {
     /* Stranica Svi proizvodi */
     pp_eyebrow: "SVI PROIZVODI",
     pp_title: "Prirodni proizvodi za pse i mačke",
-    pp_intro: "Supervet plus proizvodi su nastali kao rezultat dugogodišnjeg rada u oblasti veterine, nege i higijene kućnih ljubimaca. Linija je kreirana na bazi prirodnih sastojaka, bezbednih za životinje, ljude i životnu sredinu.",
+    pp_img_alt: "Kolekcija Supervet Plus proizvoda za pse i mačke",
+    pp_intro: '<p>Supervet plus proizvodi su nastali kao rezultat dugogodišnjeg rada u oblasti veterine, nege i higijene kućnih ljubimaca.</p><p>Formulisali smo i proizveli prirodne proizvode za negu pasa i mačaka, njihovu higijenu i zaštitu prostora u kojem borave. Linija proizvoda je kreirana na bazi prirodnih sastojaka, bezbednih za životinje, ljude i životnu sredinu.</p><p>Zahvaljujući iskustvu i zalaganju našeg stručnog tima, nudimo efikasne i ekološke proizvode.</p>',
     pp_filter_label: "Filter po kategoriji",
     dist_title: "Distribucija",
     dist_text: "Radimo sa pet shopovima, ambulantama i salonima koji žele naše proizvode u ponudi. Javite se za uslove saradnje.",
@@ -132,7 +133,7 @@ window.I18N = {
     /* Kontakt (forma) */
     contact_eyebrow: "KONTAKT",
     form_title: "Imate pitanje?",
-    form_text: "Pitajte nas sve o proizvodima, pregledu kod veterinara ili šišanju. Popunite formu ili nas pozovite, javljamo se u najkraćem mogućem roku.",
+    form_text: "Popunite formu ili nas pozovite.",
     f_name: "Ime",
     f_phone: "Telefon",
     f_email: "Email",
@@ -151,6 +152,7 @@ window.I18N = {
     err_phone: "Unesite broj telefona.",
     contact_h: "Posetite nas ili pozovite",
     contact_hours_label: "Radno vreme",
+    contact_lbl_address: "Adresa",
 
 
     /* Sekcija Distribucija / Robna marka (početna) */
@@ -168,10 +170,6 @@ window.I18N = {
     dsec_brand_3: "Podršku tokom celog procesa, od ideje do gotovog proizvoda",
     dsec_brand_after: '<p>Ako imate ideju, a tražite pravog partnera koji će je pretvoriti u stvarnost, Supervet plus je tu za Vas.</p><p>Kontaktirajte nas i stvorimo zajedno nešto posebno, za ljubimce koji zaslužuju najbolje.</p>',
     dsec_more: "Saznajte više o distribuciji i robnoj marki",
-    brand_eyebrow: "Nega, higijena, lepota, zaštita",
-    brand_title: "Kolekcija za pse i mačke",
-    brand_kicker: "Prirodni proizvodi",
-    brand_html: '<p>Supervet plus proizvodi su nastali kao rezultat dugogodišnjeg rada u oblasti veterine, nege i higijene kućnih ljubimaca.</p><p>Formulisali smo i proizveli prirodne proizvode za negu pasa i mačaka, njihovu higijenu i zaštitu prostora u kojem borave. Linija proizvoda je kreirana na bazi prirodnih sastojaka, bezbednih za životinje, ljude i životnu sredinu.</p><p>Zahvaljujući iskustvu i zalaganju našeg stručnog tima, nudimo efikasne i ekološke proizvode.</p>',
 
     /* Footer */
     footer_about: "Veterinarska ambulanta, pet shop i salon za šišanje u Šapcu. Tu su i naši prirodni proizvodi za pse i mačke.",
@@ -246,7 +244,7 @@ window.I18N = {
     trust_3: "Grooming salon",
 
     products_eyebrow: "OUR RANGE",
-    top5_title: "Our top 5 products",
+    top5_title: "Top 5 products",
     top5_viewall: "View all products",
     top5_viewall_phone: "View all products",
     product_detail: "Details",
@@ -256,7 +254,8 @@ window.I18N = {
 
     pp_eyebrow: "ALL PRODUCTS",
     pp_title: "Natural products for dogs and cats",
-    pp_intro: "Supervet Plus products are the result of many years of work in veterinary medicine, pet care and hygiene. The line is made from natural ingredients, safe for animals, people and the environment.",
+    pp_img_alt: "Supervet Plus product collection for dogs and cats",
+    pp_intro: '<p>Supervet Plus products are the result of many years of work in veterinary medicine, pet care and hygiene.</p><p>We have formulated and produced natural products for the care of dogs and cats, their hygiene and the protection of the space they live in. The line is made from natural ingredients, safe for animals, people and the environment.</p><p>Thanks to the experience and dedication of our specialist team, we offer effective and ecological products.</p>',
     pp_filter_label: "Filter by category",
     dist_title: "Distribution",
     dist_text: "We work with pet shops, clinics and salons that want our products on their shelves. Get in touch for terms.",
@@ -306,7 +305,7 @@ window.I18N = {
 
     contact_eyebrow: "CONTACT",
     form_title: "Have a question?",
-    form_text: "Ask us anything about our products, a vet visit or grooming. Fill in the form or give us a call, we'll get back to you as soon as we can.",
+    form_text: "Fill out the form or give us a call.",
     f_name: "Name",
     f_phone: "Phone",
     f_email: "Email",
@@ -325,6 +324,7 @@ window.I18N = {
     err_phone: "Please enter a phone number.",
     contact_h: "Visit us or call",
     contact_hours_label: "Opening hours",
+    contact_lbl_address: "Address",
 
 
     /* Distribution / private label section (home) */
@@ -342,10 +342,6 @@ window.I18N = {
     dsec_brand_3: "Support through the whole process, from the idea to the finished product",
     dsec_brand_after: '<p>If you have an idea and are looking for the right partner to turn it into reality, Supervet Plus is here for you.</p><p>Get in touch, and together we can create something special, for pets who deserve the best.</p>',
     dsec_more: "Read more about distribution and private label",
-    brand_eyebrow: "Care, hygiene, beauty, protection",
-    brand_title: "A collection for dogs and cats",
-    brand_kicker: "Natural products",
-    brand_html: '<p>Supervet Plus products are the result of many years of work in veterinary medicine, pet care and hygiene.</p><p>We have formulated and produced natural products for the care of dogs and cats, their hygiene and the protection of the space they live in. The line is made from natural ingredients, safe for animals, people and the environment.</p><p>Thanks to the experience and dedication of our specialist team, we offer effective and ecological products.</p>',
 
     footer_about: "A vet clinic, pet shop and grooming salon in Šabac. Our own natural products for dogs and cats are here too.",
     footer_products_h: "Products",

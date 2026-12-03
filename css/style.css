@@ -8,6 +8,8 @@
   /* Boje */
   --background: #F6F2EB;
   --background-2: #FBF8F2;
+  --section-a: #F6F2EB;
+  --section-b: #E3E8DE;
   --card: #FFFFFF;
   --foreground: #24352B;
   --muted-foreground: #6B6B63;
@@ -110,6 +112,16 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 .btn--accent { background: var(--brand-orange); color: var(--brand-orange-foreground); box-shadow: 0 8px 20px -8px rgba(232,130,28,.6); }
 .btn--accent:hover { background: var(--brand-orange-dark); }
 
+.btn--outline {
+  background: transparent;
+  color: var(--primary-dark);
+  border-color: var(--primary);
+}
+.btn--outline:hover {
+  background: var(--secondary);
+  border-color: var(--primary-dark);
+  color: var(--primary-dark);
+}
 .btn--light { background: #fff; color: var(--foreground); border-color: var(--border); box-shadow: var(--shadow-sm); }
 .btn--light:hover { border-color: var(--primary); color: var(--primary-dark); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 
@@ -691,7 +703,42 @@ body.menu-open { overflow: hidden; }
 /* =========================================================
    STRANICA SVI PROIZVODI
    ========================================================= */
-.pp__intro { max-width: 60ch; }
+.pp__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.2rem);
+  align-items: center;
+}
+.pp__intro {
+  max-width: 66ch;
+  color: var(--muted-foreground);
+  font-size: 1.06rem;
+  line-height: 1.75;
+  margin: 1rem 0 0;
+}
+.pp__intro p { margin: 0 0 .85rem; }
+.pp__intro p:last-child { margin-bottom: 0; }
+.pp__media {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  aspect-ratio: 5 / 4;
+  background: var(--background-2);
+}
+.pp__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 72%;
+  display: block;
+  transition: transform .45s ease;
+}
+.pp__media:hover img { transform: scale(1.04); }
+@media (max-width: 760px) {
+  .pp__hero { grid-template-columns: 1fr; gap: 1.25rem; }
+  .pp__media { aspect-ratio: 4 / 3; }
+}
 .allproducts .filters { margin: 1.5rem 0 2rem; }
 .pcard-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
 .pcard-grid .pcard { flex: 0 1 calc((100% - 60px) / 4); max-width: calc((100% - 60px) / 4); }
@@ -991,38 +1038,72 @@ body.menu-open { overflow: hidden; }
   .contact__map iframe { min-height: 240px; }
 }
 
-/* Kontakt raspored: podaci iznad, forma i mapa iste visine */
+/* Kontakt: forma i kompaktna kartica podataka + mapa, poravnato */
 .contact__layout {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  grid-template-areas:
-    "bar bar"
-    "form map";
-  gap: 1.1rem 1.6rem;
-  margin-top: 1.1rem;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.15rem;
+  margin-top: 1rem;
   align-items: stretch;
 }
-.contact__bar {
-  grid-area: bar;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px 16px;
-  background: var(--background-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 0.85rem 1.1rem;
+.contact__form-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  align-self: stretch;
 }
-.contact__bar .contact__phone,
-.contact__bar .contact__line,
-.contact__bar .contact__hours { margin-top: 0; font-size: 0.92rem; }
-.contact__bar .contact__phone { font-size: 1.15rem; }
-.contact__form-wrap { grid-area: form; display: flex; flex-direction: column; min-height: 0; height: auto; }
-.contact .cform { margin-top: 0; flex: none; }
-.contact__mapcol { grid-area: map; min-height: 0; height: 100%; }
+.contact .cform { margin-top: 0; flex: 1; }
+.contact__side {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  min-height: 0;
+}
+.contact__card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .65rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+  padding: .85rem 1rem;
+  flex: none;
+}
+.contact__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+a.contact__item:hover .contact__val { color: var(--primary-dark); }
+.contact__ic {
+  flex: none;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--secondary);
+  color: var(--primary-dark);
+}
+.contact__item-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.contact__lbl {
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.contact__val {
+  font-size: .9rem; font-weight: 600;
+  color: var(--foreground); line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.contact__item .status { margin-top: 3px; font-size: .8rem; }
 .contact__map {
   position: relative;
-  height: 100%;
-  min-height: 100%;
+  flex: 1 1 auto;
+  min-height: 180px;
   margin-top: 0;
   border-radius: 24px;
   overflow: hidden;
@@ -1030,45 +1111,32 @@ body.menu-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
 }
-.contact__map iframe { flex: 1 1 auto; width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 24px; display: block; }
+.contact__map iframe {
+  flex: 1 1 auto; width: 100%; height: 100%; min-height: 0;
+  border: 0; border-radius: 24px; display: block;
+}
 .contact__maplink {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  left: 12px; bottom: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
   background: rgba(255,255,255,.94);
   border-radius: var(--radius-pill);
   padding: .4rem .75rem;
-  font-weight: 600;
-  font-size: .85rem;
+  font-weight: 600; font-size: .85rem;
   box-shadow: var(--shadow-sm);
   color: var(--primary-dark);
 }
 
 @media (min-width: 761px) {
-  #kontakt.section { padding-top: 1.25rem; padding-bottom: 1.1rem; }
-  #kontakt .section__lead { margin-top: .35rem; font-size: .98rem; }
+  #kontakt.section { padding-top: 1.15rem; }
+  #kontakt .section__lead { margin-top: .35rem; font-size: 1rem; max-width: none; }
   .contact__layout { margin-top: .85rem; }
 }
 
-@media (max-width: 900px) and (min-width: 761px) {
-  .contact__bar { grid-template-columns: 1fr 1fr; }
-}
-
 @media (max-width: 760px) {
-  .contact__layout {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "form"
-      "bar"
-      "map";
-  }
-  .contact__bar { grid-template-columns: 1fr; padding: 1rem 1.1rem; }
-  .contact__mapcol { min-height: 240px; }
-  .contact__map, .contact__map iframe { min-height: 240px; }
+  .contact__layout { grid-template-columns: 1fr; }
+  .contact__card { grid-template-columns: 1fr 1fr; padding: .85rem .85rem; gap: .7rem .75rem; }
+  .contact__map, .contact__map iframe { min-height: 220px; }
 }
 
 
@@ -1085,14 +1153,16 @@ body.menu-open { overflow: hidden; }
 .pcard:nth-child(4), .svc-card:nth-child(4), .perk:nth-child(4) { transition-delay: .18s; }
 .pcard:nth-child(5n), .svc-card:nth-child(5n) { transition-delay: .1s; }
 
-.pcard__media img, .svc-card__media img, .hero-card__img, .split__media img, .svc-detail__media img, .dsec__card img {
+.pcard__media img, .svc-card__media img, .hero-card__img, .split__media img, .svc-detail__media img, .dsec__card img, .dsec__media img, .pp__media img {
   transition: transform .45s ease;
 }
 .pcard:hover .pcard__media img,
 .svc-card:hover .svc-card__media img,
 .hero-card:hover .hero-card__img,
 .split__media:hover img,
-.svc-detail__media:hover img { transform: scale(1.04); }
+.svc-detail__media:hover img,
+.dsec__media:hover img,
+.pp__media:hover img { transform: scale(1.04); }
 
 .hero-in .eyebrow { animation: heroIn .55s ease both; }
 .hero-in .hero__title { animation: heroIn .65s ease .08s both; }
@@ -1109,7 +1179,7 @@ body.menu-open { overflow: hidden; }
   .hero-in .eyebrow, .hero-in .hero__title, .hero-in .hero__lead, .hero-in .hero__lead--mobile,
   .hero-in .btn--hero, .hero-in .hero__status { animation: none; }
   .pcard__media img, .svc-card__media img, .hero-card__img, .split__media img,
-  .svc-detail__media img, .dsec__card img { transition: none; }
+  .svc-detail__media img, .dsec__card img, .dsec__media img, .pp__media img { transition: none; }
 }
 @media (max-width: 600px) {
   .reveal { transform: translateY(12px); }
@@ -1246,35 +1316,43 @@ body.menu-open { overflow: hidden; }
   }
 }
 
-/* Brand story (zvanični tekst sa njihove početne) */
-.brandstory__inner { max-width: 68ch; }
-.brandstory__kicker {
-  font-family: var(--font-sans); font-weight: 700; letter-spacing: .08em;
-  text-transform: uppercase; font-size: .82rem; color: var(--primary);
-  margin: 1rem 0 .8rem;
+/* Distribucija / Robna marka: dve kolone */
+.dsec__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 3.2rem);
+  align-items: center;
 }
-.brandstory__copy { color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.7; }
-.brandstory__copy p { margin: 0 0 .9rem; }
-.brandstory__copy p:last-child { margin-bottom: 0; }
-
-/* Distribucija: zvanična slika */
+.dsec--reverse .dsec__media { order: 2; }
 .dsec__media {
-  margin: 1.4rem 0 1.6rem;
+  margin: 0;
   border-radius: var(--radius-xl);
   overflow: hidden;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  background: var(--background);
+  background: var(--background-2);
+  aspect-ratio: 5 / 4;
 }
-.dsec__media img { display: block; width: 100%; height: auto; }
-@media (min-width: 761px) {
-  .dsec__media img { max-height: 48vh; object-fit: contain; margin-inline: auto; }
+.dsec__media img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transition: transform .45s ease;
 }
-.dsec__copy { color: var(--muted-foreground); line-height: 1.65; }
+.dsec__media:hover img { transform: scale(1.04); }
+#robna-marka .dsec__media { aspect-ratio: 16 / 10; }
+#robna-marka .dsec__media img { object-fit: contain; background: var(--background-2); }
+.dsec__copy { color: var(--muted-foreground); line-height: 1.65; margin-top: .15rem; }
 .dsec__copy p { margin: 0 0 .85rem; }
 .dsec__copy p:last-child { margin-bottom: 0; }
-.dsec__ticks { margin: 0.6rem 0 1rem; }
-.dsec__card .dsec__copy + .dsec__ticks { margin-top: .2rem; }
+.dsec__ticks { margin: 0.6rem 0 1rem; max-width: none; }
+.dsec__cta { margin-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.dsec__cta .btn { width: auto; }
+@media (max-width: 760px) {
+  .dsec__layout { grid-template-columns: 1fr; gap: 1.25rem; }
+  .dsec--reverse .dsec__media { order: 0; }
+  .dsec__media { aspect-ratio: 16 / 10; }
+  #robna-marka .dsec__media { aspect-ratio: 16 / 9; }
+}
 
 /* Modal detalja proizvoda */
 body.modal-open { overflow: hidden; }
@@ -1375,6 +1453,22 @@ body.modal-open { overflow: hidden; }
   .pmodal__backdrop, .pmodal__dialog { transition: none; }
 }
 
-.dsec__copy--wide { max-width: 70ch; }
-#robna-marka .dsec__ticks, #distribucija .dsec__ticks { max-width: 70ch; }
-#robna-marka .dsec__cta, #distribucija .dsec__cta { margin-top: 1.4rem; }
+
+/* Manji razmak između ponude i saradnje */
+#proizvodi.section { padding-bottom: clamp(1.6rem, 3.2vw, 2.6rem); }
+#distribucija.section { padding-top: clamp(1.6rem, 3.2vw, 2.6rem); }
+@media (max-width: 767px) {
+  #proizvodi.section { padding-bottom: 1.4rem; }
+  #distribucija.section { padding-top: 1.4rem; }
+}
+
+/* Sakrij strelice na number poljima (Telefon je type=tel) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+/* Naizmenične pozadine sekcija na početnoj, posle hero-a */
+.page-home main > section:not(.hero) { background-color: var(--section-a); }
+.page-home main > section:not(.hero):nth-of-type(even) { background-color: var(--section-b); }
+.page-home main > .split,
+.page-home main > .split--reverse { border-block: none; }
