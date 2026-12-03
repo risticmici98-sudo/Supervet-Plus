@@ -25,18 +25,17 @@
         <span></span><span></span><span></span>
       </button>
 
-      <a class="brand" href="#top" aria-label="Supervet Plus, početna">
+      <a class="brand" href="index.html" aria-label="Supervet Plus, početna">
         <img class="brand__logo" src="assets/images/logo-transparent.webp" alt="Supervet Plus logo" width="141" height="56" fetchpriority="high" />
       </a>
 
       <nav class="nav" id="nav" aria-label="Glavna navigacija">
         <ul class="nav__list">
-          <li><a class="nav__link is-active" href="#top" data-i18n="nav_home">Početna</a></li>
           <li><a class="nav__link" href="#proizvodi" data-i18n="nav_products">Proizvodi</a></li>
+          <li><a class="nav__link" href="#distribucija" data-i18n="nav_dist">Distribucija</a></li>
           <li><a class="nav__link" href="#veterinar" data-i18n="nav_vet">Veterinar</a></li>
           <li><a class="nav__link" href="#grooming" data-i18n="nav_grooming">Grooming</a></li>
           <li><a class="nav__link" href="usluge.html" data-i18n="nav_services">Usluge</a></li>
-          <li><a class="nav__link" href="#distribucija" data-i18n="nav_dist">Distribucija</a></li>
           <li><a class="nav__link" href="#kontakt" data-i18n="nav_contact">Kontakt</a></li>
         </ul>
       </nav>
@@ -158,7 +157,10 @@
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="products_eyebrow">NAŠA PONUDA</span></p>
+            <div class="section__head-top">
+              <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="products_eyebrow">NAŠA PONUDA</span></p>
+              <a class="btn btn--primary btn--pill top5__all-phone" href="proizvodi.html"><span data-i18n="top5_viewall_phone">Pogledaj sve proizvode</span></a>
+            </div>
             <h2 class="section__title" data-i18n="top5_title">Naših top 5 proizvoda</h2>
           </div>
           <a class="btn btn--primary btn--pill top5__all" href="proizvodi.html"><span data-i18n="top5_viewall">Pogledajte sve proizvode</span>
@@ -169,6 +171,38 @@
         <div class="top5-grid" id="top5Grid"></div>
 
         <a class="btn btn--primary btn--pill top5__all-mobile" href="proizvodi.html"><span data-i18n="top5_viewall">Pogledajte sve proizvode</span></a>
+      </div>
+    </section>
+
+    <!-- ============ DISTRIBUCIJA I ROBNA MARKA ============ -->
+    <section class="section dsec" id="distribucija">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="dsec_eyebrow">SARADNJA</span></p>
+        <h2 class="section__title" data-i18n="dsec_title">Za pet shopove, ambulante i salone</h2>
+        <p class="section__lead" data-i18n="dsec_lead">Naše proizvode možete imati u svojoj ponudi, ili ih možemo napraviti pod Vašim imenom.</p>
+        <div class="dsec__grid">
+          <article class="dsec__card">
+            <h3 class="dsec__card-title" data-i18n="dsec_dist_t">Distribucija</h3>
+            <p class="dsec__card-text" data-i18n="dsec_dist_d">Radimo sa pet shopovima, veterinarskim ambulantama, salonima i apotekama koje žele proverene proizvode za negu i zaštitu ljubimaca.</p>
+            <ul class="ticks dsec__ticks">
+              <li data-i18n="dsec_dist_1">Proizvodi za negu, higijenu i prirodnu zaštitu</li>
+              <li data-i18n="dsec_dist_2">Profesionalna pakovanja od 5L za grooming salone</li>
+              <li data-i18n="dsec_dist_3">Dogovor o uslovima ako prvi put uvodite našu liniju</li>
+            </ul>
+          </article>
+          <article class="dsec__card">
+            <h3 class="dsec__card-title" data-i18n="dsec_brand_t">Robna marka</h3>
+            <p class="dsec__card-text" data-i18n="dsec_brand_d">Možemo da napravimo proizvode pod Vašim imenom, po meri Vašeg brenda.</p>
+            <ul class="ticks dsec__ticks">
+              <li data-i18n="dsec_brand_1">Proveren kvalitet i bezbednost proizvoda</li>
+              <li data-i18n="dsec_brand_2">Formule i dizajn pakovanja prilagođeni Vama</li>
+              <li data-i18n="dsec_brand_3">Pratimo Vas od ideje do gotovog proizvoda</li>
+            </ul>
+          </article>
+        </div>
+        <div class="dsec__cta">
+          <a class="btn btn--primary btn--pill btn--lg" href="?tema=dist#kontakt" data-i18n="vet_send">Pošaljite upit</a>
+        </div>
       </div>
     </section>
 
@@ -255,38 +289,6 @@
             <span data-i18n="see_services">Pogledajte sve usluge</span>
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ DISTRIBUCIJA I ROBNA MARKA ============ -->
-    <section class="section dsec" id="distribucija">
-      <div class="container">
-        <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="dsec_eyebrow">SARADNJA</span></p>
-        <h2 class="section__title" data-i18n="dsec_title">Za pet shopove, ambulante i salone</h2>
-        <p class="section__lead" data-i18n="dsec_lead">Naše proizvode možete imati u svojoj ponudi, ili ih možemo napraviti pod Vašim imenom.</p>
-        <div class="dsec__grid">
-          <article class="dsec__card">
-            <h3 class="dsec__card-title" data-i18n="dsec_dist_t">Distribucija</h3>
-            <p class="dsec__card-text" data-i18n="dsec_dist_d">Radimo sa pet shopovima, veterinarskim ambulantama, salonima i apotekama koje žele proverene proizvode za negu i zaštitu ljubimaca.</p>
-            <ul class="ticks dsec__ticks">
-              <li data-i18n="dsec_dist_1">Proizvodi za negu, higijenu i prirodnu zaštitu</li>
-              <li data-i18n="dsec_dist_2">Profesionalna pakovanja od 5L za grooming salone</li>
-              <li data-i18n="dsec_dist_3">Dogovor o uslovima ako prvi put uvodite našu liniju</li>
-            </ul>
-          </article>
-          <article class="dsec__card">
-            <h3 class="dsec__card-title" data-i18n="dsec_brand_t">Robna marka</h3>
-            <p class="dsec__card-text" data-i18n="dsec_brand_d">Možemo da napravimo proizvode pod Vašim imenom, po meri Vašeg brenda.</p>
-            <ul class="ticks dsec__ticks">
-              <li data-i18n="dsec_brand_1">Proveren kvalitet i bezbednost proizvoda</li>
-              <li data-i18n="dsec_brand_2">Formule i dizajn pakovanja prilagođeni Vama</li>
-              <li data-i18n="dsec_brand_3">Pratimo Vas od ideje do gotovog proizvoda</li>
-            </ul>
-          </article>
-        </div>
-        <div class="dsec__cta">
-          <a class="btn btn--primary btn--pill btn--lg" href="?tema=dist#kontakt" data-i18n="vet_send">Pošaljite upit</a>
         </div>
       </div>
     </section>

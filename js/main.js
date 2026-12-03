@@ -54,12 +54,10 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (s) { spy.observe(s); });
 
-    // Pri vrhu strane aktivna je „Početna" (#top)
+    // Pri vrhu početne nijedna stavka nije aktivna (nema „Početna“ u meniju)
     var syncTop = function () {
       if (window.scrollY < 260) {
-        navLinks.forEach(function (l) {
-          l.classList.toggle("is-active", l.getAttribute("href") === "#top");
-        });
+        navLinks.forEach(function (l) { l.classList.remove("is-active"); });
       }
     };
     window.addEventListener("scroll", syncTop, { passive: true });
