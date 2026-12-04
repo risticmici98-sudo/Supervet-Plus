@@ -31,7 +31,7 @@
 
       <nav class="nav" id="nav" aria-label="Glavna navigacija">
         <ul class="nav__list">
-          <li><a class="nav__link" href="#proizvodi" data-i18n="nav_products">Proizvodi</a></li>
+          <li><a class="nav__link" href="proizvodi.html" data-i18n="nav_products">Proizvodi</a></li>
           <li><a class="nav__link" href="#distribucija" data-i18n="nav_dist">Distribucija</a></li>
           <li><a class="nav__link" href="#robna-marka" data-i18n="nav_brand">Robna marka</a></li>
           <li><a class="nav__link" href="#veterinar" data-i18n="nav_vet">Veterinar</a></li>
@@ -69,11 +69,14 @@
           </picture>
           <div class="hero__overlay">
           <div class="hero__copy">
+          <div class="hero__copy-text">
           <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="hero_eyebrow">SUPERVET PLUS</span></p>
           <h1 class="hero__title" data-i18n-html="hero_title"><span style="display:block; white-space:nowrap">Sve za srećan</span><span style="display:block; white-space:nowrap">i zdrav život</span><span style="display:block; white-space:nowrap">Vašeg ljubimca.</span></h1>
           <p class="hero__lead" data-i18n="hero_lead">Naši prirodni proizvodi, stručni veterinar i grooming na jednom mestu, u Šapcu.</p>
           <p class="hero__lead hero__lead--mobile" data-i18n="hero_lead_short">Naši prirodni proizvodi, stručni veterinar i grooming na jednom mestu, u Šapcu.</p>
-          <a class="btn btn--hero" href="#proizvodi">
+          </div>
+          <div class="hero__copy-actions">
+          <a class="btn btn--hero" href="proizvodi.html">
             <span class="btn__ic" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5h4v2.3l.9 1.8a2 2 0 0 1 .2.9V20a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20V7.5a2 2 0 0 1 .2-.9L10 4.8z" stroke-linejoin="round"/><path d="M9.2 12h5.6" stroke-linecap="round"/></svg>
             </span>
@@ -88,6 +91,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
               <span data-i18n="hero_addr">Oslobođenja 10, Šabac</span>
             </a>
+          </div>
           </div>
           </div>
           </div>
@@ -160,9 +164,11 @@
           <div>
             <div class="section__head-top">
               <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="products_eyebrow">NAŠA PONUDA</span></p>
-              <a class="btn btn--primary btn--pill top5__all-phone" href="proizvodi.html"><span data-i18n="top5_viewall_phone">Pogledaj sve proizvode</span></a>
             </div>
-            <h2 class="section__title" data-i18n="top5_title">Top 5 proizvoda</h2>
+            <div class="top5__title-row">
+              <h2 class="section__title" data-i18n="top5_title">Top 5 proizvoda</h2>
+              <a class="btn btn--primary btn--pill top5__all-inline" href="proizvodi.html"><span data-i18n="top5_viewall_short">Svi proizvodi</span></a>
+            </div>
           </div>
           <a class="btn btn--primary btn--pill top5__all" href="proizvodi.html"><span data-i18n="top5_viewall">Pogledajte sve proizvode</span>
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
