@@ -1850,24 +1850,32 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   .page-home .hero-card {
     min-height: calc(100svh - var(--header-h));
     scroll-margin-top: var(--header-h);
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
+    /* slika, pa jednake visine iznad/ispod natpisa da se natpis centrira u ostatku */
+    grid-template-rows: auto 1fr auto 1fr;
     height: auto;
   }
+  /* 17/20 je najviši kadar u kom i osoba i pas ostaju celi (izvor veterinara je 2:1).
+     Ciljanih 60–65% visine kartice bi iseclo psa. */
   .page-home .hero-card picture {
     display: block;
-    flex: 1 1 auto;
+    grid-column: 1;
+    grid-row: 1;
     position: relative;
-    min-height: 160px;
     width: 100%;
+    min-height: 0;
+    aspect-ratio: 17 / 20;
   }
   .page-home .hero-card > .hero-card__img {
-    flex: 1 1 auto;
+    grid-column: 1;
+    grid-row: 1;
+    position: static;
     width: 100%;
-    height: 0;
-    min-height: 160px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 17 / 20;
     object-fit: cover;
-    aspect-ratio: auto;
     max-height: none;
   }
   .page-home .hero-card picture .hero-card__img {
@@ -1879,11 +1887,34 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
     aspect-ratio: auto;
     max-height: none;
   }
+  .page-home .hero__cards .hero-card:first-child > .hero-card__img {
+    object-position: 8% center;
+  }
+  .page-home .hero__cards .hero-card:last-child .hero-card__img {
+    object-position: 20% center;
+  }
   .page-home .hero-card__body {
-    flex: 0 0 auto;
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .page-home .hero-card__go {
+    position: relative;
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    align-self: center;
+    right: auto;
+    bottom: auto;
+    margin: 0 16px 0 0;
   }
 
-  .page-home main > section:not(.hero) {
+  /* Traka „Naši prirodni proizvodi / Veterinarska ambulanta / Salon za šišanje”
+     na telefonu se ne prikazuje. Isključena i iz min-height pravila ispod. */
+  .page-home main > section.trust {
+    display: none;
+  }
+
+  .page-home main > section:not(.hero):not(.trust) {
     min-height: calc(100svh - var(--header-h));
     scroll-margin-top: var(--header-h);
     display: flex;
