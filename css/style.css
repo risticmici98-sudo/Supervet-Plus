@@ -982,7 +982,7 @@ body.menu-open { overflow: hidden; }
 
   .hero { padding-top: 10px; }
   .hero__grid { gap: 10px; }
-  /* Naslov, uvod, slika, dugme, status, adresa; kartica puni prvi ekran */
+  /* Naslov, uvod, dugme, slika, status, adresa; kartica puni prvi ekran */
   .hero__main {
     display: flex;
     flex-direction: column;
@@ -993,7 +993,7 @@ body.menu-open { overflow: hidden; }
   .hero__copy-text {
     order: 1;
     flex: 0 0 auto;
-    padding: 14px 16px 10px;
+    padding: 14px 16px 12px;
   }
   .hero__main > picture {
     display: block;
@@ -1016,7 +1016,7 @@ body.menu-open { overflow: hidden; }
   .hero__copy-actions {
     order: 3;
     flex: 0 0 auto;
-    padding: 12px 16px 14px;
+    padding: 10px 16px 14px;
   }
   .hero__copy { padding: 0; }
   .hero .eyebrow { margin-bottom: 8px; }
@@ -1025,8 +1025,8 @@ body.menu-open { overflow: hidden; }
   .hero__lead { display: none; }
   .hero__lead--mobile { display: block; font-size: 14.5px; margin: 9px 0; }
   .btn--hero { margin-top: 2px; }
-  /* Status i adresa u jednom redu, odmah ispod dugmeta */
-  .hero__status { margin-top: 10px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  /* Status i adresa ispod slike */
+  .hero__status { margin-top: 0; flex-direction: column; align-items: flex-start; gap: 6px; }
   /* dve male kartice ispod prvog ekrana */
   .hero__cards { margin-top: 10px; }
 
@@ -1839,4 +1839,90 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   .pp__text .pp-toolbar { margin-top: .5rem; }
   .pp-dd__option { padding: .3rem .5rem; font-size: .8rem; }
   .pp-dd__option:last-child { grid-column: 1 / -1; }
+}
+
+
+/* Telefon: svaka početna sekcija (i hero kartice) puni ekran ispod headera.
+   Ako je sadržaj viši, sekcija ostaje prirodne visine — bez unutrašnjeg skrola. */
+@media (max-width: 600px) {
+  .page-home { --header-h: 56px; }
+
+  .page-home .hero-card {
+    min-height: calc(100svh - var(--header-h));
+    scroll-margin-top: var(--header-h);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .page-home .hero-card picture {
+    display: block;
+    flex: 1 1 auto;
+    position: relative;
+    min-height: 160px;
+    width: 100%;
+  }
+  .page-home .hero-card > .hero-card__img {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 0;
+    min-height: 160px;
+    object-fit: cover;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  .page-home .hero-card picture .hero-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  .page-home .hero-card__body {
+    flex: 0 0 auto;
+  }
+
+  .page-home main > section:not(.hero) {
+    min-height: calc(100svh - var(--header-h));
+    scroll-margin-top: var(--header-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  .page-home main > section:not(.hero) > .container {
+    width: 100%;
+  }
+
+  /* Na telefonu tekst je ispod slike, preliv sa desktop kartica više nije potreban */
+  .page-home .hero-card.hero-card--photo::after { display: none; }
+
+  /* Traka prednosti: stavke ravnomerno raspoređene po visini ekrana */
+  .page-home .trust > .container {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-block: 1.25rem;
+  }
+  .page-home .trust__inner {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 0;
+    width: 100%;
+    min-height: 0;
+    padding: 1.6rem 1.3rem;
+  }
+  .page-home .trust__item {
+    justify-content: flex-start;
+    padding: .85rem .4rem;
+  }
+  .page-home .trust__icon {
+    width: 48px;
+    height: 48px;
+  }
+  .page-home .trust__item p { font-size: 1.05rem; }
 }
